@@ -20,5 +20,9 @@
     "erasableSyntaxOnly": true,
     "noFallthroughCasesInSwitch": true
   },
-  "include": ["vite.config.ts", "brand.json"]
+  "include": [
+    "vite.config.ts",
+    "react-router.config.ts",
+    "scripts/preview.config.ts"
+  ]
 }

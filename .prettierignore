@@ -9,3 +9,4 @@ registry.json
 dist/
 public/r/
 src/docs/props.json
+.react-router/

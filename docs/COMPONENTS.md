@@ -8,6 +8,7 @@
 5. Add it to the list in `scripts/sync.mjs`, with every npm package and other component it uses.
 6. Write the examples: `src/examples/<name>/<example>.tsx`, one small, complete example per file, with a default export. Write them the way a user would, because the file is the code people copy. Cover all states, including disabled.
 7. Write the texts in `src/docs/<name>.ts` and add them to `src/docs/index.ts`, in the same order as `scripts/sync.mjs`. Its title and summary are also used in the registry, and its first example is the main one.
+   The page of the component, its Markdown version, the search and `llms.txt` follow from these files.
 8. Run `pnpm registry` and `pnpm check`. The check fails when documentation or examples are missing, or when `registry.json` or `src/docs/props.json` is out of date.
 9. Go through the list below.
 

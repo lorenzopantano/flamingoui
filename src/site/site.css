@@ -1,0 +1,49 @@
+@reference "../index.css";
+@layer components {
+  .code pre {
+    @apply w-fit min-w-full p-4 pr-14 text-sm leading-relaxed;
+  }
+  .code pre:focus-visible {
+    @apply outline-3 -outline-offset-3 outline-foreground;
+  }
+  .code span {
+    color: var(--shiki-light);
+  }
+  .dark .code span {
+    color: var(--shiki-dark);
+  }
+
+  .prose {
+    @apply flex max-w-[65ch] flex-col gap-4;
+  }
+  .prose h2 {
+    @apply mt-8 scroll-mt-24 font-heading text-3xl font-bold uppercase first:mt-0;
+  }
+  .prose ul {
+    @apply flex list-disc flex-col gap-2 pl-5 marker:text-primary;
+  }
+  .prose a {
+    @apply text-primary underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-foreground;
+  }
+  .prose blockquote {
+    @apply border-l-3 border-primary bg-card px-4 py-3;
+  }
+  .prose :not(pre) > code {
+    @apply bg-muted px-1 py-0.5 text-[0.9em];
+  }
+  .prose .code {
+    @apply overflow-x-auto border bg-card;
+  }
+  .prose .table {
+    @apply block overflow-x-auto text-sm focus-visible:outline-3 focus-visible:outline-foreground;
+  }
+  .prose table {
+    @apply w-full text-left;
+  }
+  .prose th {
+    @apply border-b py-2 pr-4 font-heading text-base uppercase;
+  }
+  .prose td {
+    @apply border-b py-3 pr-4 align-top;
+  }
+}
