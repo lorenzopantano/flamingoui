@@ -3,6 +3,8 @@
 Newest first. Add a line when the user decides something that is not obvious from the code.
 
 ## 2026-12-24
+- The website is a documentation site, like other shadcn-style libraries, with the pause menu on the home page (#15)
+- There is also a Storybook with component documentation. It shows the same as the website, from the same files (#19, #20)
 - Issues are tracked in GitHub Issues. The repository stays private until the first release
 - MIT licence
 - `accent` is white, and its icon buttons are round, like controller prompts

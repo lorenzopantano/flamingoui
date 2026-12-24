@@ -5,7 +5,7 @@
 2. Build it on Base UI in `src/components/ui/<name>.tsx`. Import `cn` from `@/lib/utils`. Add `data-slot`.
 3. Use the colours from `src/index.css`. A new colour goes there, in `@theme inline`, `:root` and `.dark`.
 4. Add it to the list in `scripts/sync.mjs`, with every npm package and other component it uses.
-5. Show it on the website with all its states, including disabled.
+5. Add examples and documentation with all its states, including disabled. They are written once and used by both the website and Storybook. Until #19 is done, examples are in `src/App.tsx`.
 6. Run `pnpm registry` and `pnpm check`.
 7. Go through the list below.
 

@@ -28,6 +28,7 @@ The name lives only in `brand.json` and may change.
 ## Issues
 Work is tracked in GitHub Issues.
 - See what is next: `gh issue list --milestone "First release"`. Issues labelled `next` come first
+- Order for now: #1, then #19 (shared examples), #20 (Storybook), #13 (tests), #15 (documentation website), then the other parts
 - Read the whole issue before starting: `gh issue view <number>`
 - One branch and one pull request per issue. Put `Closes #<number>` in the description
 - Found something else on the way? Open an issue instead of widening the current one
