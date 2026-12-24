@@ -6,16 +6,16 @@
       "props": [
         {
           "name": "fill",
-          "type": "\"icon\" | \"full\" | \"none\" | \"disc\"",
+          "type": "\"icon\" | \"full\" | \"none\" | \"disc\" | \"plain\"",
           "required": false,
-          "description": "With `icon`: colour only the block, the whole button, or nothing. `disc` drops the box: a label and a round icon, like a controller prompt. Defaults to `none` for the quiet variants and `icon` for the others.",
+          "description": "With `icon`: colour only the block, the whole button, or nothing. `plain` has no block: the button keeps the one colour of its variant. `disc` drops the box: a label and a round icon, like a controller prompt. Defaults to `none` for the quiet variants and `icon` for the others.",
           "from": "own"
         },
         {
           "name": "icon",
           "type": "ReactNode",
           "required": false,
-          "description": "Shows this icon in a square block at the end of the button.",
+          "description": "Shows this icon at the end of the button, in a square block.",
           "from": "own"
         },
         {

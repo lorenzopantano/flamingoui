@@ -24,6 +24,11 @@ export const button: PartDocs = {
       title: "Icon block",
       note: "Any button can carry an icon. `fill` decides how much of the button is coloured.",
     },
+    {
+      name: "plain-icon",
+      title: "Plain icon",
+      note: '`fill="plain"` keeps the button in one flat colour, with the icon at the end. It works with every variant.',
+    },
     { name: "sizes", title: "Sizes", note: "Same size names as shadcn." },
     {
       name: "inline-icon",

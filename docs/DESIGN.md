@@ -45,6 +45,7 @@ With an `icon`, `fill` decides the shape:
 - `icon`: dark box with a coloured icon block. The colour slides across on hover
 - `full`: the whole button is coloured
 - `none`: no colour
+- `plain`: no block. One flat colour, that of the variant
 - `disc`: no box, a label with a round icon, like a controller prompt
 
 `shape="round"` is for buttons with only an icon. Use general icons or letters in round buttons, not the symbol set of a console maker.
