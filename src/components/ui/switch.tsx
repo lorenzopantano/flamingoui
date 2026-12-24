@@ -8,7 +8,10 @@ function Switch({
   className,
   size = "default",
   ...props
-}: SwitchPrimitive.Root.Props & { size?: "sm" | "default" }) {
+}: SwitchPrimitive.Root.Props & {
+  /** `sm` is for tight places. */
+  size?: "sm" | "default"
+}) {
   return (
     <SwitchPrimitive.Root
       data-slot="switch"

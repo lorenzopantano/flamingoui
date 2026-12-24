@@ -1,0 +1,759 @@
+{
+  "button": [
+    {
+      "name": "Button",
+      "description": "",
+      "props": [
+        {
+          "name": "fill",
+          "type": "\"icon\" | \"full\" | \"none\" | \"disc\"",
+          "required": false,
+          "description": "With `icon`: colour only the block, the whole button, or nothing. `disc` drops the box: a label and a round icon, like a controller prompt. Defaults to `none` for the quiet variants and `icon` for the others.",
+          "from": "own"
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Shows this icon in a square block at the end of the button.",
+          "from": "own"
+        },
+        {
+          "name": "shape",
+          "type": "\"square\" | \"round\" | null",
+          "required": false,
+          "description": "`round` is for the icon sizes.",
+          "from": "own"
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"xs\" | \"sm\" | \"lg\" | \"icon\" | \"icon-xs\" | \"icon-sm\" | \"icon-lg\" | null",
+          "default": "default",
+          "required": false,
+          "description": "The `icon` sizes are for buttons with only an icon.",
+          "from": "own"
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"primary\" | \"accent\" | \"secondary\" | \"outline\" | \"ghost\" | \"link\" | \"destructive\" | null",
+          "default": "default",
+          "required": false,
+          "description": "`default` is the same as `primary`.",
+          "from": "own"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state: ButtonState) => string)",
+          "required": false,
+          "description": "CSS class applied to the element, or a function that returns a class based on the component's state.",
+          "from": "base-ui"
+        },
+        {
+          "name": "focusableWhenDisabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether the button should be focusable when disabled.",
+          "from": "base-ui"
+        },
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "default": "true",
+          "required": false,
+          "description": "Whether the component renders a native `<button>` element when replacing it via the `render` prop. Set to `false` if the rendered element is not a button (for example, `<div>`).",
+          "from": "base-ui"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState>",
+          "required": false,
+          "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
+          "from": "base-ui"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state: ButtonState) => CSSProperties)",
+          "required": false,
+          "description": "Style applied to the element, or a function that returns a style object based on the component's state.",
+          "from": "base-ui"
+        }
+      ]
+    }
+  ],
+  "hold-button": [
+    {
+      "name": "HoldButton",
+      "description": "For actions that cannot be undone. Keep it pressed until the ring is full, or press once and then again to confirm. Both work with a pointer, the keyboard and assistive technology.",
+      "props": [
+        {
+          "name": "onConfirm",
+          "type": "() => void",
+          "required": true,
+          "description": "Runs once the hold is complete, or on the second press.",
+          "from": "own"
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "default": "Press again to confirm",
+          "required": false,
+          "description": "Replaces the label after a short press.",
+          "from": "own"
+        },
+        {
+          "name": "confirmMs",
+          "type": "number",
+          "default": "5000",
+          "required": false,
+          "description": "How long the second press stays available, in milliseconds.",
+          "from": "own"
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "default": "Hold, or press twice",
+          "required": false,
+          "description": "Read by screen readers after the label.",
+          "from": "own"
+        },
+        {
+          "name": "holdMs",
+          "type": "number",
+          "default": "750",
+          "required": false,
+          "description": "How long to hold, in milliseconds.",
+          "from": "own"
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "default": "<CheckIcon />",
+          "required": false,
+          "description": "Shown inside the ring.",
+          "from": "own"
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"destructive\"",
+          "default": "default",
+          "required": false,
+          "description": "`destructive` is red, for deleting.",
+          "from": "own"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state: ButtonState) => string)",
+          "required": false,
+          "description": "CSS class applied to the element, or a function that returns a class based on the component's state.",
+          "from": "base-ui"
+        },
+        {
+          "name": "focusableWhenDisabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether the button should be focusable when disabled.",
+          "from": "base-ui"
+        },
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "default": "true",
+          "required": false,
+          "description": "Whether the component renders a native `<button>` element when replacing it via the `render` prop. Set to `false` if the rendered element is not a button (for example, `<div>`).",
+          "from": "base-ui"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, ButtonState>",
+          "required": false,
+          "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
+          "from": "base-ui"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state: ButtonState) => CSSProperties)",
+          "required": false,
+          "description": "Style applied to the element, or a function that returns a style object based on the component's state.",
+          "from": "base-ui"
+        }
+      ]
+    }
+  ],
+  "tabs": [
+    {
+      "name": "Tabs",
+      "description": "",
+      "props": [
+        {
+          "name": "className",
+          "type": "string | ((state: TabsRootState) => string)",
+          "required": false,
+          "description": "CSS class applied to the element, or a function that returns a class based on the component's state.",
+          "from": "base-ui"
+        },
+        {
+          "name": "defaultValue",
+          "type": "any",
+          "default": "0",
+          "required": false,
+          "description": "The default value. Use when the component is not controlled. When the value is `null`, no Tab will be active.",
+          "from": "base-ui"
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: any, eventDetails: TabsRootChangeEventDetails) => void)",
+          "required": false,
+          "description": "Callback invoked when new value is being set. The event `reason` is `'none'` for user-initiated changes, such as a click or keyboard navigation; `'initial'` for the first automatic selection or fallback in uncontrolled roots when `defaultValue` is omitted or `undefined`, including when the implicit initial value is disabled or missing; `'disabled'` for automatic fallback when the selected tab becomes disabled in uncontrolled roots; or `'missing'` for automatic fallback when the selected tab is removed, or when an explicit `defaultValue` never matches a mounted tab in uncontrolled roots. For automatic changes, the selected value can be `null` when no enabled Tab is available as a fallback. Automatic changes cannot be canceled; calling `eventDetails.cancel()` for `'initial'`, `'disabled'`, or `'missing'` has no effect.",
+          "from": "base-ui"
+        },
+        {
+          "name": "orientation",
+          "type": "Orientation",
+          "default": "'horizontal'",
+          "required": false,
+          "description": "The component orientation (layout flow direction).",
+          "from": "base-ui"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, TabsRootState>",
+          "required": false,
+          "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
+          "from": "base-ui"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state: TabsRootState) => CSSProperties)",
+          "required": false,
+          "description": "Style applied to the element, or a function that returns a style object based on the component's state.",
+          "from": "base-ui"
+        },
+        {
+          "name": "value",
+          "type": "any",
+          "required": false,
+          "description": "The value of the currently active `Tab`. Use when the component is controlled. When the value is `null`, no Tab will be active.",
+          "from": "base-ui"
+        }
+      ]
+    },
+    {
+      "name": "TabsList",
+      "description": "`default` is slanted. `line` is for screens with a map.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"line\" | null",
+          "default": "default",
+          "required": false,
+          "description": "`default` is slanted. `line` is for screens with a map.",
+          "from": "own"
+        },
+        {
+          "name": "activateOnFocus",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether to automatically change the active tab on arrow key focus. Otherwise, tabs will be activated using <kbd>Enter</kbd> or <kbd>Space</kbd> key press.",
+          "from": "base-ui"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state: TabsListState) => string)",
+          "required": false,
+          "description": "CSS class applied to the element, or a function that returns a class based on the component's state.",
+          "from": "base-ui"
+        },
+        {
+          "name": "loopFocus",
+          "type": "boolean",
+          "default": "true",
+          "required": false,
+          "description": "Whether to loop keyboard focus back to the first item when the end of the list is reached while using the arrow keys.",
+          "from": "base-ui"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, TabsListState>",
+          "required": false,
+          "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
+          "from": "base-ui"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state: TabsListState) => CSSProperties)",
+          "required": false,
+          "description": "Style applied to the element, or a function that returns a style object based on the component's state.",
+          "from": "base-ui"
+        }
+      ]
+    },
+    {
+      "name": "TabsTrigger",
+      "description": "",
+      "props": [
+        {
+          "name": "value",
+          "type": "any",
+          "required": true,
+          "description": "The value of the Tab.",
+          "from": "base-ui"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state: TabsTabState) => string)",
+          "required": false,
+          "description": "CSS class applied to the element, or a function that returns a class based on the component's state.",
+          "from": "base-ui"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the Tab is disabled. If a first Tab on a `<Tabs.List>` is disabled, it won't initially be selected. Instead, the next enabled Tab will be selected. However, it does not work like this during server-side rendering, as it is not known during pre-rendering which Tabs are disabled. To work around it, ensure that `defaultValue` or `value` on `<Tabs.Root>` is set to an enabled Tab's value.",
+          "from": "base-ui"
+        },
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "default": "true",
+          "required": false,
+          "description": "Whether the component renders a native `<button>` element when replacing it via the `render` prop. Set to `false` if the rendered element is not a button (for example, `<div>`).",
+          "from": "base-ui"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, TabsTabState>",
+          "required": false,
+          "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
+          "from": "base-ui"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state: TabsTabState) => CSSProperties)",
+          "required": false,
+          "description": "Style applied to the element, or a function that returns a style object based on the component's state.",
+          "from": "base-ui"
+        }
+      ]
+    },
+    {
+      "name": "TabsContent",
+      "description": "",
+      "props": [
+        {
+          "name": "value",
+          "type": "any",
+          "required": true,
+          "description": "The value of the TabPanel. It will be shown when the Tab with the corresponding value is active.",
+          "from": "base-ui"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state: TabsPanelState) => string)",
+          "required": false,
+          "description": "CSS class applied to the element, or a function that returns a class based on the component's state.",
+          "from": "base-ui"
+        },
+        {
+          "name": "keepMounted",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether to keep the HTML element in the DOM while the panel is hidden.",
+          "from": "base-ui"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, TabsPanelState>",
+          "required": false,
+          "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
+          "from": "base-ui"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state: TabsPanelState) => CSSProperties)",
+          "required": false,
+          "description": "Style applied to the element, or a function that returns a style object based on the component's state.",
+          "from": "base-ui"
+        }
+      ]
+    }
+  ],
+  "switch": [
+    {
+      "name": "Switch",
+      "description": "",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"sm\" | \"default\"",
+          "default": "default",
+          "required": false,
+          "description": "`sm` is for tight places.",
+          "from": "own"
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the switch is currently active. To render an uncontrolled switch, use the `defaultChecked` prop instead.",
+          "from": "base-ui"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state: SwitchRootState) => string)",
+          "required": false,
+          "description": "CSS class applied to the element, or a function that returns a class based on the component's state.",
+          "from": "base-ui"
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether the switch is initially active. To render a controlled switch, use the `checked` prop instead.",
+          "from": "base-ui"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether the component should ignore user interaction.",
+          "from": "base-ui"
+        },
+        {
+          "name": "form",
+          "type": "string",
+          "required": false,
+          "description": "Identifies the form that owns the hidden input. Useful when the switch is rendered outside the form.",
+          "from": "base-ui"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "The id of the hidden input element. When `nativeButton` is `true`, the id is applied to the root element.",
+          "from": "base-ui"
+        },
+        {
+          "name": "inputRef",
+          "type": "Ref<HTMLInputElement>",
+          "required": false,
+          "description": "A ref to access the hidden `<input>` element.",
+          "from": "base-ui"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Identifies the field when a form is submitted.",
+          "from": "base-ui"
+        },
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether the component renders a native `<button>` element when replacing it via the `render` prop. Set to `true` if the rendered element is a native button.",
+          "from": "base-ui"
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "((checked: boolean, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element; }) => void)",
+          "required": false,
+          "description": "Event handler called when the switch is activated or deactivated.",
+          "from": "base-ui"
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether the user should be unable to activate or deactivate the switch.",
+          "from": "base-ui"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SwitchRootState>",
+          "required": false,
+          "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
+          "from": "base-ui"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether the user must activate the switch before submitting a form.",
+          "from": "base-ui"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state: SwitchRootState) => CSSProperties)",
+          "required": false,
+          "description": "Style applied to the element, or a function that returns a style object based on the component's state.",
+          "from": "base-ui"
+        },
+        {
+          "name": "uncheckedValue",
+          "type": "string",
+          "required": false,
+          "description": "The value submitted with the form when the switch is off. By default, unchecked switches do not submit any value, matching native checkbox behavior.",
+          "from": "base-ui"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "The value submitted with the form when the switch is on. By default, switch submits the \"on\" value, matching native checkbox behavior.",
+          "from": "base-ui"
+        }
+      ]
+    }
+  ],
+  "setting-row": [
+    {
+      "name": "SettingMenu",
+      "description": "A `SettingList` with a `SettingDescription` beside it, or below it on small screens. The list inside always shows a selected row.",
+      "props": []
+    },
+    {
+      "name": "SettingList",
+      "description": "Up and Down move between the rows inside. Tab still works too. With `keepSelected` one row always looks selected, as in a game menu. This is the default inside a `SettingMenu`.",
+      "props": [
+        {
+          "name": "keepSelected",
+          "type": "boolean",
+          "required": false,
+          "description": "Keeps the last used row solid. On by default inside a `SettingMenu`.",
+          "from": "own"
+        }
+      ]
+    },
+    {
+      "name": "SettingDescription",
+      "description": "Shows the label and `description` of the selected row. It is not a live region: screen readers get the text as the description of the control.",
+      "props": []
+    },
+    {
+      "name": "SettingSwitch",
+      "description": "A setting that is on or off. A press anywhere on the row changes it.",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The name of the setting.",
+          "from": "own"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Explains the setting, in the `SettingDescription` of the menu.",
+          "from": "own"
+        },
+        {
+          "name": "size",
+          "type": "\"sm\" | \"default\"",
+          "required": false,
+          "description": "`sm` is for tight places.",
+          "from": "own"
+        },
+        {
+          "name": "checked",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the switch is currently active. To render an uncontrolled switch, use the `defaultChecked` prop instead.",
+          "from": "base-ui"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state: SwitchRootState) => string)",
+          "required": false,
+          "description": "CSS class applied to the element, or a function that returns a class based on the component's state.",
+          "from": "base-ui"
+        },
+        {
+          "name": "defaultChecked",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether the switch is initially active. To render a controlled switch, use the `checked` prop instead.",
+          "from": "base-ui"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether the component should ignore user interaction.",
+          "from": "base-ui"
+        },
+        {
+          "name": "form",
+          "type": "string",
+          "required": false,
+          "description": "Identifies the form that owns the hidden input. Useful when the switch is rendered outside the form.",
+          "from": "base-ui"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false,
+          "description": "The id of the hidden input element. When `nativeButton` is `true`, the id is applied to the root element.",
+          "from": "base-ui"
+        },
+        {
+          "name": "inputRef",
+          "type": "Ref<HTMLInputElement>",
+          "required": false,
+          "description": "A ref to access the hidden `<input>` element.",
+          "from": "base-ui"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Identifies the field when a form is submitted.",
+          "from": "base-ui"
+        },
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether the component renders a native `<button>` element when replacing it via the `render` prop. Set to `true` if the rendered element is a native button.",
+          "from": "base-ui"
+        },
+        {
+          "name": "onCheckedChange",
+          "type": "((checked: boolean, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element; }) => void)",
+          "required": false,
+          "description": "Event handler called when the switch is activated or deactivated.",
+          "from": "base-ui"
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether the user should be unable to activate or deactivate the switch.",
+          "from": "base-ui"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, SwitchRootState>",
+          "required": false,
+          "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
+          "from": "base-ui"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether the user must activate the switch before submitting a form.",
+          "from": "base-ui"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state: SwitchRootState) => CSSProperties)",
+          "required": false,
+          "description": "Style applied to the element, or a function that returns a style object based on the component's state.",
+          "from": "base-ui"
+        },
+        {
+          "name": "uncheckedValue",
+          "type": "string",
+          "required": false,
+          "description": "The value submitted with the form when the switch is off. By default, unchecked switches do not submit any value, matching native checkbox behavior.",
+          "from": "base-ui"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "The value submitted with the form when the switch is on. By default, switch submits the \"on\" value, matching native checkbox behavior.",
+          "from": "base-ui"
+        }
+      ]
+    },
+    {
+      "name": "SettingSelect",
+      "description": "A setting with a few values. Left and Right change it, and it wraps.",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true,
+          "description": "The name of the setting.",
+          "from": "own"
+        },
+        {
+          "name": "options",
+          "type": "readonly string[]",
+          "required": true,
+          "description": "The values, in order.",
+          "from": "own"
+        },
+        {
+          "name": "defaultValue",
+          "type": "string",
+          "required": false,
+          "description": "The value at the start. The first option if left out.",
+          "from": "own"
+        },
+        {
+          "name": "description",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Explains the setting, in the `SettingDescription` of the menu.",
+          "from": "own"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Fades the row. The arrow keys skip it.",
+          "from": "own"
+        },
+        {
+          "name": "nextLabel",
+          "type": "string",
+          "default": "Next",
+          "required": false,
+          "description": "Name of the right arrow, for screen readers.",
+          "from": "own"
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: string) => void)",
+          "required": false,
+          "description": "Runs when another value is chosen.",
+          "from": "own"
+        },
+        {
+          "name": "previousLabel",
+          "type": "string",
+          "default": "Previous",
+          "required": false,
+          "description": "Name of the left arrow, for screen readers.",
+          "from": "own"
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "description": "The chosen value, when you keep it yourself.",
+          "from": "own"
+        }
+      ]
+    }
+  ]
+}

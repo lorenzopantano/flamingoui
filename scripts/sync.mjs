@@ -1,11 +1,31 @@
-// Writes the name from brand.json and the theme from src/index.css into
-// registry.json, package.json and the README. Run with `pnpm registry`.
-import { readFileSync, writeFileSync } from "node:fs"
+// Writes the name from brand.json, the theme from src/index.css and the texts
+// from src/docs/ into registry.json, package.json and the README, and the props
+// of the components into src/docs/props.json. Run with `pnpm registry`.
+//
+// With --check nothing is written. It fails when a file is out of date, or when
+// an item has no documentation or no examples. Part of `pnpm check`.
+import { readdirSync, readFileSync, writeFileSync } from "node:fs"
+
+import { docs } from "../src/docs/index.ts"
+import { readProps } from "./props.mjs"
+
+const checking = process.argv.includes("--check")
+const problems = []
 
 const read = (path) =>
   readFileSync(new URL(`../${path}`, import.meta.url), "utf8")
-const write = (path, text) =>
-  writeFileSync(new URL(`../${path}`, import.meta.url), text)
+const list = (path) => {
+  try {
+    return readdirSync(new URL(`../${path}`, import.meta.url))
+  } catch {
+    return []
+  }
+}
+const write = (path, text) => {
+  if (!checking) writeFileSync(new URL(`../${path}`, import.meta.url), text)
+  else if (read(path) !== text)
+    problems.push(`${path} is out of date. Run \`pnpm registry\``)
+}
 const json = (value) => JSON.stringify(value, null, 2) + "\n"
 
 const brand = JSON.parse(read("brand.json"))
@@ -41,11 +61,11 @@ const cssVars = {
 }
 const base = { "@layer base": { ":root": buttonVars } }
 
-const ui = (name, title, description, dependencies, uses = []) => ({
+const ui = (name, dependencies, uses = []) => ({
   name,
   type: "registry:ui",
-  title,
-  description,
+  title: docs[name]?.title,
+  description: docs[name]?.summary,
   dependencies,
   files: [name, ...uses].map((file) => ({
     path: `src/components/ui/${file}.tsx`,
@@ -79,34 +99,43 @@ const registry = {
         ...base,
       },
     },
-    ui(
-      "button",
-      "Button",
-      "Straight, flat buttons, with an optional icon block.",
-      ["@base-ui/react", "class-variance-authority"]
-    ),
-    ui(
-      "hold-button",
-      "Hold Button",
-      "Hold to confirm, or press twice. For actions that cannot be undone.",
-      ["@base-ui/react", "lucide-react"]
-    ),
-    ui("tabs", "Tabs", "Slanted tabs, or a pink line for screens with a map.", [
-      "@base-ui/react",
-      "class-variance-authority",
-    ]),
-    ui("switch", "Switch", "A round on and off switch.", ["@base-ui/react"]),
-    ui(
-      "setting-row",
-      "Setting Row",
-      "Rows of settings, moved through with the arrow keys, with a panel that explains the selected one.",
-      ["@base-ui/react", "lucide-react"],
-      ["switch"]
-    ),
+    ui("button", ["@base-ui/react", "class-variance-authority"]),
+    ui("hold-button", ["@base-ui/react", "lucide-react"]),
+    ui("tabs", ["@base-ui/react", "class-variance-authority"]),
+    ui("switch", ["@base-ui/react"]),
+    ui("setting-row", ["@base-ui/react", "lucide-react"], ["switch"]),
   ],
 }
 
+const parts = registry.items
+  .filter((item) => item.type === "registry:ui")
+  .map((item) => item.name)
+
+for (const name of parts) {
+  if (!docs[name]) {
+    problems.push(`${name} has no documentation in src/docs/`)
+    continue
+  }
+  const listed = docs[name].examples.map((example) => example.name)
+  const files = list(`src/examples/${name}`).map((f) => f.replace(".tsx", ""))
+  if (listed.length === 0) problems.push(`${name} has no examples`)
+  for (const example of listed.filter((e) => !files.includes(e)))
+    problems.push(`src/examples/${name}/${example}.tsx does not exist`)
+  for (const example of files.filter((e) => !listed.includes(e)))
+    problems.push(`src/examples/${name}/${example}.tsx is not in src/docs/`)
+}
+for (const name of Object.keys(docs).filter((d) => !parts.includes(d)))
+  problems.push(`${name} is in src/docs/ but not in scripts/sync.mjs`)
+if (Object.keys(docs).join() !== parts.join() && problems.length === 0)
+  problems.push("src/docs/index.ts and scripts/sync.mjs have another order")
+
+if (problems.length > 0 && !checking) fail()
+
 write("registry.json", json(registry))
+write(
+  "src/docs/props.json",
+  json(Object.fromEntries(parts.map((name) => [name, readProps(name)])))
+)
 write(
   "package.json",
   json({ ...JSON.parse(read("package.json")), name: brand.slug })
@@ -115,4 +144,12 @@ write(
   "README.md",
   read("README.md").replace(/^# .*/, `# ${brand.name} (working name)`)
 )
-console.log(`Synced as ${brand.name} (${brand.slug})`)
+if (problems.length > 0) fail()
+console.log(
+  `${checking ? "Up to date" : "Synced"} as ${brand.name} (${brand.slug})`
+)
+
+function fail() {
+  console.error(problems.map((problem) => `✖ ${problem}`).join("\n"))
+  process.exit(1)
+}

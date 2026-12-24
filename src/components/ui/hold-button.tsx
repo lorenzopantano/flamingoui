@@ -18,7 +18,9 @@ type HoldButtonProps = Omit<ButtonPrimitive.Props, "children" | "onClick"> & {
   confirmLabel?: string
   /** Read by screen readers after the label. */
   hint?: string
+  /** Shown inside the ring. */
   icon?: React.ReactNode
+  /** `destructive` is red, for deleting. */
   variant?: "default" | "destructive"
 }
 

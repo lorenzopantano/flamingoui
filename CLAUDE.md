@@ -12,12 +12,13 @@ The name lives only in `brand.json` and may change.
 
 ## Commands
 - `pnpm dev`: the website
-- `pnpm check`: types, lint, formatting and build. Run before every commit
-- `pnpm registry`: writes `registry.json` from `src/index.css`, `brand.json` and `scripts/sync.mjs`, then builds `public/r/`. Run after changing any of those or a component
+- `pnpm check`: documentation and examples present, generated files up to date, types, lint, formatting and build. Run before every commit
+- `pnpm registry`: writes `registry.json` from `src/index.css`, `brand.json`, `src/docs/` and `scripts/sync.mjs`, writes `src/docs/props.json` from the component types, then builds `public/r/`. Run after changing any of those or a component
 - `pnpm format`
 
 ## Where things are
 - `src/components/ui/`: the components people install
+- `src/examples/`, `src/docs/`: examples and texts about the components, shared by the website and Storybook
 - `src/index.css`: the only place for colours, fonts and corners
 - `src/site/`, `src/App.tsx`: the website
 - `scripts/sync.mjs`: the list of installable items

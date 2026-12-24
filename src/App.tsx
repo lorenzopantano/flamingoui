@@ -1,44 +1,13 @@
-import * as React from "react"
-import {
-  ArrowRightIcon,
-  CheckIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
-  LocateFixedIcon,
-  MapPinIcon,
-  PlusIcon,
-  Trash2Icon,
-  XIcon,
-} from "lucide-react"
-
 import { useTheme } from "@/components/theme-provider"
 import { Button } from "@/components/ui/button"
-import { HoldButton } from "@/components/ui/hold-button"
-import {
-  SettingDescription,
-  SettingList,
-  SettingMenu,
-  SettingSelect,
-  SettingSwitch,
-} from "@/components/ui/setting-row"
-import { Switch } from "@/components/ui/switch"
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { docs } from "@/docs"
+import { getExample } from "@/examples"
 import { PauseMenu } from "@/site/pause-menu"
 import brand from "../brand.json"
 
-const VARIANTS = [
-  ["primary", "The main action"],
-  ["accent", "Stands out without pink"],
-  ["secondary", "Everything else"],
-  ["outline", "As in shadcn"],
-  ["ghost", "As in shadcn"],
-  ["link", "As in shadcn"],
-  ["destructive", "Deleting"],
-] as const
-
 function Section(props: {
   title: string
-  about: string
+  about?: string
   children: React.ReactNode
 }) {
   return (
@@ -56,11 +25,47 @@ function Section(props: {
   )
 }
 
-function Example(props: { note: string; children: React.ReactNode }) {
+/** Shows `code` in a text as code. */
+function Text({ children }: { children: string }) {
+  return children
+    .split("`")
+    .map((piece, i) => (i % 2 ? <code key={i}>{piece}</code> : piece))
+}
+
+function Example(props: {
+  part: string
+  name: string
+  title: string
+  note?: string
+}) {
+  const { Component, source } = getExample(props.part, props.name)
   return (
-    <div className="flex flex-col items-start gap-2">
-      {props.children}
-      <span className="text-sm text-muted-foreground">{props.note}</span>
+    <div className="flex flex-col gap-3">
+      <div>
+        <h3 className="font-heading text-xl font-bold uppercase">
+          {props.title}
+        </h3>
+        {props.note && (
+          <p className="max-w-[60ch] text-muted-foreground">
+            <Text>{props.note}</Text>
+          </p>
+        )}
+      </div>
+      {/* A plain block, so that an example is not stretched. */}
+      <div>
+        <Component />
+      </div>
+      <details>
+        <summary className="w-fit cursor-pointer text-sm text-muted-foreground focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-foreground">
+          Code
+        </summary>
+        <pre
+          tabIndex={0}
+          className="mt-2 overflow-x-auto border bg-card p-4 text-sm focus-visible:outline-3 focus-visible:outline-foreground"
+        >
+          <code>{source}</code>
+        </pre>
+      </details>
     </div>
   )
 }
@@ -79,7 +84,6 @@ const FAQ = [
 
 export function App() {
   const { theme, setTheme } = useTheme()
-  const [log, setLog] = React.useState("Nothing deleted yet")
   const dark =
     theme === "dark" ||
     (theme === "system" && matchMedia("(prefers-color-scheme: dark)").matches)
@@ -105,244 +109,15 @@ export function App() {
 
       <PauseMenu />
 
-      <Section
-        title="Tabs"
-        about="Slanted for menus, a pink line for screens with a map."
-      >
-        <Tabs defaultValue="Trip">
-          <TabsList aria-label="Slanted example">
-            {["Trip", "Look", "Alerts"].map((tab) => (
-              <TabsTrigger key={tab} value={tab}>
-                {tab}
-              </TabsTrigger>
-            ))}
-            <TabsTrigger value="off" disabled>
-              Off
-            </TabsTrigger>
-          </TabsList>
-        </Tabs>
-        <Tabs defaultValue="Food">
-          <TabsList variant="line" aria-label="Line example">
-            {["Sights", "Food", "Stays"].map((tab) => (
-              <TabsTrigger key={tab} value={tab}>
-                {tab}
-              </TabsTrigger>
-            ))}
-          </TabsList>
-        </Tabs>
-      </Section>
-
-      <Section
-        title="Switch and setting rows"
-        about="A row turns solid while you are on it. Up and Down move, Left and Right change."
-      >
-        <div className="flex flex-wrap items-center gap-6">
-          <Switch aria-label="Off example" />
-          <Switch aria-label="On example" defaultChecked />
-          <Switch aria-label="Small example" size="sm" defaultChecked />
-          <Switch aria-label="Disabled example" disabled />
-        </div>
-        <SettingList>
-          <SettingSelect
-            label="Map icons"
-            options={["Standard", "Large", "Hidden"]}
-          />
-          <SettingSwitch label="Traffic" defaultChecked />
-        </SettingList>
-      </Section>
-
-      <Section
-        title="Description panel"
-        about="Explains the row you are on, beside the list or below it on a small screen."
-      >
-        <SettingMenu>
-          <SettingList>
-            <SettingSelect
-              label="Route"
-              options={["Fastest", "Scenic"]}
-              description={
-                <>
-                  <b>Fastest</b> takes the highway. <b>Scenic</b> follows the
-                  coast where it can.
-                </>
-              }
-            />
-            <SettingSwitch
-              label="Avoid tolls"
-              description="Leaves out roads and bridges you have to pay for."
-            />
-            <SettingSwitch label="No description" />
-            <SettingSwitch
-              label="Off example"
-              description="Not available."
-              disabled
-            />
-          </SettingList>
-          <SettingDescription className="min-h-32" />
-        </SettingMenu>
-      </Section>
-
-      <Section
-        title="Buttons"
-        about="Straight means press me. Slanted is kept for what is selected."
-      >
-        <div className="flex flex-wrap gap-x-6 gap-y-7">
-          {VARIANTS.map(([variant, note]) => (
-            <Example key={variant} note={note}>
-              <Button variant={variant}>{variant}</Button>
-            </Example>
+      {Object.entries(docs).map(([part, { title, summary, examples }]) => (
+        <Section key={part} title={title} about={summary}>
+          {examples.map((example) => (
+            <Example key={example.name} part={part} {...example} />
           ))}
-          <Example note="Off">
-            <Button disabled>Primary</Button>
-          </Example>
-        </div>
-      </Section>
+        </Section>
+      ))}
 
-      <Section
-        title="Icon block"
-        about="Any button can carry an icon. The fill setting decides how much of it is pink."
-      >
-        <div className="flex flex-wrap gap-x-6 gap-y-7">
-          <Example note='fill="icon"'>
-            <Button icon={<ArrowRightIcon />} fill="icon">
-              Start route
-            </Button>
-          </Example>
-          <Example note='fill="full"'>
-            <Button icon={<ArrowRightIcon />} fill="full">
-              Start route
-            </Button>
-          </Example>
-          <Example note='fill="none"'>
-            <Button icon={<ArrowRightIcon />} fill="none">
-              Start route
-            </Button>
-          </Example>
-          <Example note="destructive">
-            <Button variant="destructive" icon={<Trash2Icon />}>
-              Delete
-            </Button>
-          </Example>
-        </div>
-      </Section>
-
-      <Section title="Sizes" about="Same size names as shadcn.">
-        <div className="flex flex-wrap items-center gap-4">
-          {(["xs", "sm", "default", "lg"] as const).map((size) => (
-            <Button key={size} size={size} icon={<MapPinIcon />}>
-              {size}
-            </Button>
-          ))}
-          <Button>
-            <PlusIcon data-icon="inline-start" /> Add stop
-          </Button>
-          <Button size="icon" aria-label="Add stop">
-            <PlusIcon />
-          </Button>
-        </div>
-      </Section>
-
-      <Section
-        title="Icon buttons"
-        about="Round and white, like the prompts of a controller. Put any icon or letter inside."
-      >
-        <div className="flex flex-wrap items-center gap-4">
-          <Button
-            variant="accent"
-            size="icon-lg"
-            shape="round"
-            aria-label="Previous"
-          >
-            <ChevronLeftIcon />
-          </Button>
-          <Button
-            variant="accent"
-            size="icon"
-            shape="round"
-            aria-label="Confirm"
-          >
-            <CheckIcon />
-          </Button>
-          <Button variant="accent" size="icon" shape="round" aria-label="Close">
-            <XIcon />
-          </Button>
-          <Button
-            variant="accent"
-            size="icon-sm"
-            shape="round"
-            aria-label="Find me"
-          >
-            <LocateFixedIcon />
-          </Button>
-          <Button
-            variant="accent"
-            size="icon-xs"
-            shape="round"
-            aria-label="Add"
-          >
-            <PlusIcon />
-          </Button>
-          <Button
-            variant="accent"
-            size="icon"
-            shape="round"
-            aria-label="Off example"
-            disabled
-          >
-            <PlusIcon />
-          </Button>
-          <Button variant="accent" size="icon" aria-label="Next">
-            <ChevronRightIcon />
-          </Button>
-          <Button size="icon" shape="round" aria-label="Add in pink">
-            <PlusIcon />
-          </Button>
-        </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          <Button variant="accent" fill="disc" icon={<LocateFixedIcon />}>
-            Find me
-          </Button>
-          <Button variant="accent" fill="disc" icon={<MapPinIcon />} disabled>
-            Add marker
-          </Button>
-          <Button variant="accent" fill="disc" icon={<CheckIcon />}>
-            Set destination
-          </Button>
-          <Button variant="accent" fill="disc" icon="B">
-            Exit
-          </Button>
-          <Button variant="accent" fill="disc" size="sm" icon={<XIcon />}>
-            Small
-          </Button>
-          <Button fill="disc" icon={<CheckIcon />}>
-            In pink
-          </Button>
-        </div>
-      </Section>
-
-      <Section
-        title="Hold button"
-        about="For actions that cannot be undone. Hold until the ring is full, or press once and press again."
-      >
-        <div className="flex flex-wrap items-center gap-8">
-          <HoldButton onConfirm={() => setLog("Trip saved")}>
-            Hold to save
-          </HoldButton>
-          <HoldButton
-            variant="destructive"
-            icon={<Trash2Icon />}
-            onConfirm={() => setLog("Trip deleted")}
-          >
-            Hold to delete
-          </HoldButton>
-          <HoldButton disabled onConfirm={() => setLog("Should not happen")}>
-            Off
-          </HoldButton>
-        </div>
-        <p id="log">{log}</p>
-      </Section>
-
-      <Section title="Questions" about="">
+      <Section title="Questions">
         <dl className="flex max-w-[65ch] flex-col gap-5">
           {FAQ.map(([question, answer]) => (
             <div key={question}>

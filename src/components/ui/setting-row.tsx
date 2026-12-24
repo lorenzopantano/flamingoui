@@ -72,7 +72,10 @@ function SettingList({
   children,
   keepSelected,
   ...props
-}: React.ComponentProps<"div"> & { keepSelected?: boolean }) {
+}: React.ComponentProps<"div"> & {
+  /** Keeps the last used row solid. On by default inside a `SettingMenu`. */
+  keepSelected?: boolean
+}) {
   const inMenu = React.useContext(MenuContext) !== null
   const keep = keepSelected ?? inMenu
   const list = React.useRef<HTMLDivElement>(null)
@@ -186,6 +189,7 @@ type SettingSwitchProps = Omit<
   React.ComponentProps<typeof Switch>,
   "children"
 > & {
+  /** The name of the setting. */
   label: React.ReactNode
   /** Explains the setting, in the `SettingDescription` of the menu. */
   description?: React.ReactNode
@@ -227,15 +231,23 @@ type SettingSelectProps = Omit<
   React.ComponentProps<"div">,
   "onChange" | "defaultValue"
 > & {
+  /** The name of the setting. */
   label: React.ReactNode
   /** Explains the setting, in the `SettingDescription` of the menu. */
   description?: React.ReactNode
+  /** The values, in order. */
   options: readonly string[]
+  /** The chosen value, when you keep it yourself. */
   value?: string
+  /** The value at the start. The first option if left out. */
   defaultValue?: string
+  /** Runs when another value is chosen. */
   onValueChange?: (value: string) => void
+  /** Fades the row. The arrow keys skip it. */
   disabled?: boolean
+  /** Name of the left arrow, for screen readers. */
   previousLabel?: string
+  /** Name of the right arrow, for screen readers. */
   nextLabel?: string
 }
 

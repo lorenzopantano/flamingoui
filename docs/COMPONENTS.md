@@ -4,10 +4,12 @@
 1. Read the shadcn docs for that part (`pnpm dlx shadcn@latest docs <name>`) and keep its part names, variants and sizes, so existing code keeps working.
 2. Build it on Base UI in `src/components/ui/<name>.tsx`. Import `cn` from `@/lib/utils`. Add `data-slot`.
 3. Use the colours from `src/index.css`. A new colour goes there, in `@theme inline`, `:root` and `.dark`.
-4. Add it to the list in `scripts/sync.mjs`, with every npm package and other component it uses.
-5. Add examples and documentation with all its states, including disabled. They are written once and used by both the website and Storybook. Until #19 is done, examples are in `src/App.tsx`.
-6. Run `pnpm registry` and `pnpm check`.
-7. Go through the list below.
+4. Give every prop of ours a comment in its type. The props table is made from the types and comments, never typed by hand.
+5. Add it to the list in `scripts/sync.mjs`, with every npm package and other component it uses.
+6. Write the examples: `src/examples/<name>/<example>.tsx`, one small, complete example per file, with a default export. Write them the way a user would, because the file is the code people copy. Cover all states, including disabled.
+7. Write the texts in `src/docs/<name>.ts` and add them to `src/docs/index.ts`, in the same order as `scripts/sync.mjs`. Its title and summary are also used in the registry, and its first example is the main one.
+8. Run `pnpm registry` and `pnpm check`. The check fails when documentation or examples are missing, or when `registry.json` or `src/docs/props.json` is out of date.
+9. Go through the list below.
 
 ## Done means
 - [ ] Looks right in dark, light and at 375 px wide, checked in a browser and not only in code
@@ -34,5 +36,5 @@ pnpm build
 - **Without the `theme` item, a project keeps its own colours**, because shadcn does not overwrite existing variables. Only an item of type `registry:theme` does.
 - **Hover on something that can be active** needs `not-data-active:hover:`, or hover wins over the active look.
 - **A live region inside a button is ignored** by screen readers. Put it next to the button.
-- **Do not edit `registry.json` by hand.** `pnpm registry` overwrites it.
+- **Do not edit `registry.json` or `src/docs/props.json` by hand.** `pnpm registry` overwrites them.
 - **Browser tests and file edits at the same time** give false failures, because the page reloads.

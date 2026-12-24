@@ -10,8 +10,9 @@
     "format": "prettier --write src scripts \"*.{ts,js,json,html}\"",
     "typecheck": "tsc -b",
     "preview": "vite preview",
-    "registry": "node scripts/sync.mjs && shadcn build",
-    "check": "tsc -b && eslint . && prettier --check src scripts \"*.{ts,js,json,html}\" && vite build"
+    "sync": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/sync.mjs",
+    "registry": "pnpm sync && shadcn build",
+    "check": "pnpm sync --check && tsc -b && eslint . && prettier --check src scripts \"*.{ts,js,json,html}\" && vite build"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -39,6 +40,7 @@
     "globals": "^17",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
+    "react-docgen-typescript": "^2.4.0",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8",
     "vite": "^8"
