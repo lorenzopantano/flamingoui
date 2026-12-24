@@ -99,7 +99,7 @@ const registry = {
     ui(
       "setting-row",
       "Setting Row",
-      "Rows of settings, moved through with the arrow keys.",
+      "Rows of settings, moved through with the arrow keys, with a panel that explains the selected one.",
       ["@base-ui/react", "lucide-react"],
       ["switch"]
     ),

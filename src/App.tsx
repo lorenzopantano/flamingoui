@@ -15,7 +15,9 @@ import { useTheme } from "@/components/theme-provider"
 import { Button } from "@/components/ui/button"
 import { HoldButton } from "@/components/ui/hold-button"
 import {
+  SettingDescription,
   SettingList,
+  SettingMenu,
   SettingSelect,
   SettingSwitch,
 } from "@/components/ui/setting-row"
@@ -147,6 +149,37 @@ export function App() {
           />
           <SettingSwitch label="Traffic" defaultChecked />
         </SettingList>
+      </Section>
+
+      <Section
+        title="Description panel"
+        about="Explains the row you are on, beside the list or below it on a small screen."
+      >
+        <SettingMenu>
+          <SettingList>
+            <SettingSelect
+              label="Route"
+              options={["Fastest", "Scenic"]}
+              description={
+                <>
+                  <b>Fastest</b> takes the highway. <b>Scenic</b> follows the
+                  coast where it can.
+                </>
+              }
+            />
+            <SettingSwitch
+              label="Avoid tolls"
+              description="Leaves out roads and bridges you have to pay for."
+            />
+            <SettingSwitch label="No description" />
+            <SettingSwitch
+              label="Off example"
+              description="Not available."
+              disabled
+            />
+          </SettingList>
+          <SettingDescription className="min-h-32" />
+        </SettingMenu>
       </Section>
 
       <Section
