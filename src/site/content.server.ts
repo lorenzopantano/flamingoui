@@ -73,6 +73,18 @@ export function guideMarkdown(file: string) {
     )
 }
 
+const colours = registry.items[0].cssVars.light as Record<string, string>
+
+/** Shows a colour in front of its name. */
+const withSwatches = (html: string) =>
+  html
+    .replaceAll("</code>, ", "</code> ")
+    .replace(/<code>([\w-]+)<\/code>/g, (code, name: string) =>
+      name in colours
+        ? `<span class="swatch"><i style="background:var(--${name})"></i>${code}</span>`
+        : code
+    )
+
 /** A guide starts with `# Title` and one paragraph, which is its summary. */
 export async function loadGuide(file: string) {
   const markdown = guideMarkdown(file)
@@ -97,7 +109,7 @@ export async function loadGuide(file: string) {
         `<div class="code">${(token as unknown as { html: string }).html}</div>`,
       table(token) {
         const cells = (row: typeof token.header, tag: string) =>
-          `<tr>${row.map((c) => `<${tag}>${this.parser.parseInline(c.tokens)}</${tag}>`).join("")}</tr>`
+          `<tr>${row.map((c, i) => `<${tag}>${i === 0 ? withSwatches(this.parser.parseInline(c.tokens)) : this.parser.parseInline(c.tokens)}</${tag}>`).join("")}</tr>`
         return `<div class="table" tabindex="0" role="region" aria-label="Table"><table><thead>${cells(token.header, "th")}</thead><tbody>${token.rows.map((r) => cells(r, "td")).join("")}</tbody></table></div>`
       },
     },

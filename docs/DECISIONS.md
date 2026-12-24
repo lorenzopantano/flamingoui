@@ -3,6 +3,7 @@
 Newest first. Add a line when the user decides something that is not obvious from the code.
 
 ## 2026-12-24
+- Light blue is part of the colours, as `aqua`. It comes from maps, and replaces the mint of the first theme
 - A button with an icon can also be one flat colour, without a block: `fill="plain"`
 - The documentation website (#15) comes before Storybook (#20) and the tests (#13)
 - The website uses React Router 7, not 8, which needs a newer Node (Claude's choice)
