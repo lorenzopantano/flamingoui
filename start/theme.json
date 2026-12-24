@@ -1,0 +1,163 @@
+{
+  "id": "sunset",
+  "name": "Sunset",
+  "about": "The menus and map of an open-world game. Slanted tabs, condensed capitals, slate buildings. White is what you picked, pink is a thin line, mint is what needs you now.",
+  "fonts": {
+    "import": "https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Outfit:wght@400;500;600&display=swap",
+    "display": "'Barlow Condensed', 'Arial Narrow', sans-serif",
+    "body": "Outfit, -apple-system, 'Segoe UI', sans-serif"
+  },
+  "type": {
+    "displayWeight": "700",
+    "displayCase": "uppercase",
+    "displaySpacing": "0.015em",
+    "displayLine": "1.05",
+    "displayScale": "1.12",
+    "labelCase": "uppercase",
+    "labelWeight": "700",
+    "controlFont": "var(--font-display)",
+    "controlWeight": "600",
+    "controlCase": "uppercase",
+    "controlSpacing": "0.02em",
+    "controlSize": "21px"
+  },
+  "shape": {
+    "radius": "0px",
+    "radiusSmall": "8px",
+    "border": "1px",
+    "shadow": "none",
+    "pinRadius": "9px",
+    "iconStroke": "2.6",
+    "pinOnRadius": "50%",
+    "pinPointer": "block",
+    "pinLift": "calc(-100% - 6px)",
+    "labelDrop": "4px",
+    "reticle": "block",
+    "slant": "-6deg",
+    "segGap": "5px",
+    "segClip": "visible",
+    "segBorder": "0 solid",
+    "segPart": "var(--control)",
+    "segPartBorder": "1px solid var(--control-edge)",
+    "optionFill": "transparent",
+    "optionGap": "0px",
+    "optionHair": "1px",
+    "lineEnd": "transparent"
+  },
+  "motion": {
+    "speed": "160ms",
+    "ease": "cubic-bezier(.2,.9,.3,1)"
+  },
+  "variants": {
+    "stop": "card",
+    "art": "sunset"
+  },
+  "modes": {
+    "day": {
+      "color": {
+        "bg": "#eef1f0",
+        "surface": "#ffffff",
+        "ink": "#1f2438",
+        "muted": "#5a6078",
+        "line": "#cfd6db",
+        "primary": "#c42a6e",
+        "onPrimary": "#ffffff",
+        "accent": "#43dcc5",
+        "onAccent": "#0c2026",
+        "action": "#1f2438",
+        "actionFade": "#66557f",
+        "onAction": "#ffffff",
+        "control": "#1f243812",
+        "controlEdge": "#1f243866",
+        "menuFrom": "#f1eaf3",
+        "menuTo": "#f2bfd6"
+      },
+      "pin": {
+        "pinSight": "#ffe3e2",
+        "pinService": "#c4d8fa",
+        "pinStay": "#66e0c8",
+        "pinOn": "#f783ae",
+        "pinGlyph": "#14151d",
+        "pinOnGlyph": "#14151d",
+        "pinEdge": "#1f2438"
+      },
+      "art": {
+        "skyTop": "#2b5490",
+        "skyMid": "#b93f7c",
+        "skyLow": "#ffbf9a",
+        "sun": "#fff0cf",
+        "shade": "#1f2438",
+        "text": "#ffffff",
+        "menuShade": "#dfa9c9"
+      },
+      "map": {
+        "land": "#dbd9dd",
+        "green": "#9fcaa2",
+        "water": "#45abd4",
+        "road": "#fffaf0",
+        "roadCase": "#b9b7c4",
+        "highway": "#f5e3ae",
+        "highwayCase": "#ab9a7a",
+        "building": "#bcbacb",
+        "route": "#ee3d86",
+        "routeCase": "#ffffff",
+        "sand": "#eee0b4",
+        "label": "#ffffff",
+        "labelBox": "#28304a"
+      }
+    },
+    "night": {
+      "color": {
+        "bg": "#10121f",
+        "surface": "#232538",
+        "ink": "#f7f4f8",
+        "muted": "#abaec4",
+        "line": "#3a3d58",
+        "primary": "#f77dab",
+        "onPrimary": "#1d0c16",
+        "accent": "#38e3cb",
+        "onAccent": "#0a1f22",
+        "action": "#faf8fb",
+        "actionFade": "#a08ba6",
+        "onAction": "#1c1024",
+        "control": "#ffffff1f",
+        "controlEdge": "#ffffff59",
+        "menuFrom": "#432b4f",
+        "menuTo": "#8a4b80"
+      },
+      "pin": {
+        "pinSight": "#ffe3e2",
+        "pinService": "#c4d8fa",
+        "pinStay": "#5fe0c6",
+        "pinOn": "#f77dab",
+        "pinGlyph": "#14151d",
+        "pinOnGlyph": "#14151d",
+        "pinEdge": "#10121f"
+      },
+      "art": {
+        "skyTop": "#20234f",
+        "skyMid": "#8a4a93",
+        "skyLow": "#f77dab",
+        "sun": "#ffd9d2",
+        "shade": "#10121f",
+        "text": "#ffffff",
+        "menuShade": "#3f284b"
+      },
+      "map": {
+        "land": "#191e3b",
+        "green": "#145a53",
+        "water": "#393d7c",
+        "road": "#8b8fa7",
+        "roadCase": "#11142e",
+        "highway": "#a9acbf",
+        "highwayCase": "#11142e",
+        "building": "#5b70a2",
+        "route": "#38e3cb",
+        "routeCase": "#0b2830",
+        "sand": "#4a4540",
+        "label": "#ffffff",
+        "labelBox": "#11132a"
+      }
+    }
+  }
+}

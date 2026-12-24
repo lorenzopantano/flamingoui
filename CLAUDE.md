@@ -1,0 +1,43 @@
+# Project notes
+
+A free, open source (MIT) web component library built on shadcn, Base UI and Tailwind 4, styled like the menus and map of an open-world game. People install the parts with the shadcn command. This repository holds the parts and the website that shows them.
+
+The name lives only in `brand.json` and may change.
+
+## Read first
+- `docs/DESIGN.md`: how things look and the rules behind it. Read before any visual work
+- `docs/COMPONENTS.md`: how to add or change a component, and mistakes already made. Read before touching `src/components/ui/`
+- `docs/DECISIONS.md`: what was decided and when. Do not reopen these without the user
+- `CLAUDE.local.md`: private notes on this computer only, about the name and the reference images. Not in git
+
+## Commands
+- `pnpm dev`: the website
+- `pnpm check`: types, lint, formatting and build. Run before every commit
+- `pnpm registry`: writes `registry.json` from `src/index.css`, `brand.json` and `scripts/sync.mjs`, then builds `public/r/`. Run after changing any of those or a component
+- `pnpm format`
+
+## Where things are
+- `src/components/ui/`: the components people install
+- `src/index.css`: the only place for colours, fonts and corners
+- `src/site/`, `src/App.tsx`: the website
+- `scripts/sync.mjs`: the list of installable items
+- `start/`: first version of the theme and CSS, useful when building parts that do not exist yet (pins, alert, map colours)
+- `explore/`: finished experiments. Do not build on them
+- `references/`: images for looking only, not in git
+
+## Issues
+Work is tracked in GitHub Issues.
+- See what is next: `gh issue list --milestone "First release"`. Issues labelled `next` come first
+- Read the whole issue before starting: `gh issue view <number>`
+- One branch and one pull request per issue. Put `Closes #<number>` in the description
+- Found something else on the way? Open an issue instead of widening the current one
+- Push, merge or change issues only when the user asked for that work
+
+## Rules
+- No game or studio names in the package, address, code, files, commits or issues. The one exception is the question in the website's FAQ. Descriptions may say "inspired by open-world game menus"
+- Original icons, artwork and code only. Free fonts only (Barlow Condensed and Outfit, SIL Open Font License)
+- Never copy from `references/` or publish it
+- Text contrast at least 4.5, full keyboard use, visible focus, reduced motion, dark and light, 375 px wide
+
+## Working with the user
+Show things visually and early. Mark suggestions as proposals. Ask before writing product documents. Look at the reference images before styling something that exists in them.

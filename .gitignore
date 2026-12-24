@@ -1,0 +1,13 @@
+references/
+node_modules/
+.next/
+dist/
+.DS_Store
+public/r/
+*.tsbuildinfo
+*.local
+.playwright-mcp/
+CLAUDE.local.md
+.claude/settings.local.json
+.impeccable/
+.env*

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Button versions</title>
+<meta name="claude:search" content="Five versions of the main button for an open-world game style web component library, compared side by side. Each sits in a purple menu next to slanted tabs and a selected row, with its secondary button, sizes and states. Versions: pink key, arrow block, underglow, sunset fade, hold prompt. Also: pink accent, call to action, UI kit, dark and light.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="ui.css">
+<style>
+@property --p{syntax:"<angle>";inherits:true;initial-value:0deg}
+*{box-sizing:border-box}body{margin:0}
+.ui{--pink:var(--primary);--on-pink:var(--on-primary);--peach:#ffb08a;--box:#1d1b2c;--on-box:#fff;--film:var(--control);--edge:var(--control-edge)}
+.ui:not([data-mode=night]){--peach:#d9553a}
+.wrap{max-width:1192px;margin:auto;padding:36px 16px 72px}
+header{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between;margin-bottom:32px}
+header p{max-width:56ch;margin:10px 0 0;font-size:17px}header .seg{width:220px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:48px 32px}
+article h2{margin:0 0 4px}article>p{margin:0 0 14px;max-width:58ch;min-height:2.8em}
+.menu{padding:22px 22px 26px}.menu .choice{margin:14px 0 0}.menu .choice+.choice{margin:0}
+.act{display:flex;flex-wrap:wrap;gap:14px;margin-top:24px;align-items:center}
+.states{display:grid;grid-template-columns:repeat(auto-fit,minmax(126px,1fr));gap:16px 12px;padding:18px 0 0}
+.states div{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+/* shared */
+.b{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:0 24px;border:0;background:none;color:var(--ink);cursor:pointer;font:700 22px/1 var(--font-display);text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;touch-action:manipulation}
+.b.s{min-height:44px;font-size:19px;padding:0 16px}
+.b:disabled{opacity:.4;cursor:default}
+.ui .b:focus-visible,.b.focus{outline:3px solid var(--ink);outline-offset:3px}
+.b svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;flex:none}
+.b:before,.b:after{transition:transform .22s cubic-bezier(.2,.9,.3,1),opacity .22s}
+/* A pink key */
+.A{background:var(--pink);color:var(--on-pink);box-shadow:inset 0 -4px 0 color-mix(in srgb,var(--pink) 68%,#000);padding-bottom:4px;transition:background .15s}
+.A:not(:disabled):hover,.A.hov{background:color-mix(in srgb,var(--pink) 78%,#fff)}
+.ui:not([data-mode=night]) .A.main:not(:disabled):hover,.ui:not([data-mode=night]) .A.main.hov{background:color-mix(in srgb,var(--pink) 85%,#000)}
+.A:not(:disabled):active{box-shadow:none;padding-bottom:0}
+.A.sec{background:var(--film);color:var(--ink);box-shadow:inset 0 -4px 0 var(--edge)}.A.sec:hover{background:var(--edge)}
+/* B arrow block */
+.B{background:var(--box);color:var(--on-box);padding-right:70px}
+.B:before{content:"";position:absolute;z-index:-1;inset:0;background:var(--pink);transform:translateX(calc(100% - 50px))}
+.B svg{position:absolute;right:14px;color:var(--on-pink)}.B.s{padding-right:58px}.B.s:before{transform:translateX(calc(100% - 44px))}.B.s svg{right:11px}
+.B:not(:disabled):hover:before,.B.hov:before{transform:none}.B.main:not(:disabled):hover,.B.hov{color:var(--on-pink)}
+.B:not(:disabled):active svg{transform:translateX(4px)}
+.B.sec{padding-right:24px;background:color-mix(in srgb,var(--box) 78%,transparent)}.B.sec:before{background:var(--box);transform:translateX(100%)}
+/* C underglow */
+.C{background:var(--box);color:var(--on-box);box-shadow:inset 0 -3px 0 var(--pink)}
+.C:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse 62% 90% at 50% 112%,var(--pink),transparent);transform-origin:bottom;opacity:.9}
+.C:not(:disabled):hover:before,.C.hov:before{transform:scale(1.5,1.9)}.C:not(:disabled):active:before{opacity:.6}
+.C.sec{box-shadow:inset 0 -3px 0 color-mix(in srgb,#fff 38%,var(--box))}.C.sec:before{background:radial-gradient(ellipse 62% 90% at 50% 112%,#ffffff55,transparent);opacity:.35}
+/* D sunset fade */
+.D{color:var(--on-pink);background:linear-gradient(100deg,var(--pink) 40%,var(--peach))}
+.D:before{content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:40%;background:linear-gradient(100deg,transparent,#ffffff90,transparent);transform:translateX(-110%)}
+.D:not(:disabled):hover:before{transform:translateX(260%);transition-duration:.6s}.D.hov:before{transform:translateX(75%)}
+.D:not(:disabled):active{filter:brightness(.88)}
+.D.sec{color:var(--ink);background:linear-gradient(var(--film),var(--film)) padding-box,linear-gradient(100deg,var(--pink),var(--peach)) border-box;background:none;box-shadow:inset 0 0 0 2px var(--pink)}.D.sec:hover{background:color-mix(in srgb,var(--pink) 22%,transparent)}
+/* E hold prompt */
+.E{padding:0 4px 0 0;overflow:visible;gap:12px}
+.E i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:var(--on-pink);background:radial-gradient(circle,var(--pink) 15px,var(--box) 15.5px 17.5px,transparent 18px),conic-gradient(var(--pink) var(--p),var(--edge) 0);transition:--p .2s}
+.E i svg{width:17px;height:17px}.E.hov i,.E:not(:disabled):hover i{--p:70deg}.E.hold i{--p:360deg;transition:--p .75s linear}
+.E.sec i{color:#17131f;background:radial-gradient(circle,#fff 15px,transparent 15.5px)}
+.now .btn{pointer-events:auto}
+@media(prefers-reduced-motion:reduce){.b:before,.b:after{transition:none}}
+</style></head><body class="ui" data-mode="night"><div class="wrap">
+<header><div><h1 class="display d1">Button versions</h1><p>One rule for all five: slanted means selected, straight with pink means press me. Hover, press and tab through them.</p></div><div class="seg" id="mode"><button aria-pressed="true" data-m="night">Dark</button><button aria-pressed="false" data-m="">Light</button></div></header>
+<div class="grid" id="g"></div></div>
+<script>
+{
+const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7"/></svg>',tick='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12l6 6L20 6"/></svg>',back='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+const V=[['A','Pink key','Solid pink with a darker lower edge, like a real key. It sinks when pressed.'],['B','Arrow block','Dark box with a pink arrow square, like a turn sign. Pink slides across on hover.'],['C','Underglow','Dark box lit from below in pink. The light rises on hover.'],['D','Sunset fade','Pink fading to peach, like the sky. A glint crosses it on hover.'],['E','Hold prompt','No box: a label and a pink disc. Keep it pressed and the ring fills, good for actions you cannot undo.']];
+const face=(v,t,sec)=>v==='B'?t+(sec?'':arrow):v==='E'?`<i>${sec?back:tick}</i><span>${t}</span>`:t;
+const b=(v,t,c='',x='')=>`<button type="button" class="b ${v} ${c}" ${x}>${face(v,t,c.includes('sec'))}</button>`;
+const scene=(btns)=>`<div class="menu"><div class="seg"><button aria-pressed="false">Trip</button><button aria-pressed="true">Look</button><button aria-pressed="false">Alerts</button></div><div class="choice on"><span class="grow">Theme</span><span>Sunset</span><span style="width:12px"></span></div><div class="choice"><span class="grow">Map icons</span><span>Standard</span><span style="width:12px"></span></div><div class="act">${btns}</div></div>`;
+const st=(n,h)=>`<div>${h}<span class="small muted">${n}</span></div>`;
+document.getElementById('g').innerHTML=V.map(([v,n,d])=>`<article><h2 class="display d2">${v}. ${n}</h2><p>${d}</p>${scene(b(v,v==='E'?'Hold to save':'Save','main')+b(v,'Reset','sec'))}<div class="states">${st('Hover',b(v,'Save','main s hov'))}${st('Focus',b(v,'Save','main s focus'))}${st('Off',b(v,'Save','main s','disabled'))}</div></article>`).join('')
++`<article class="now"><h2 class="display d2">Before</h2><p>The current button, for comparison. It looks the same as the active tab above it.</p>${scene('<button class="btn">Save</button><button class="btn quiet">Reset</button>')}</article>`;
+document.addEventListener('click',e=>{const s=e.target.closest('.seg button');if(!s)return;[...s.parentNode.children].forEach(x=>x.setAttribute('aria-pressed',x===s));if(s.parentNode.id==='mode')document.body.dataset.mode=s.dataset.m});
+for(const h of document.querySelectorAll('.E.main:not(.s)')){let t,l=h.querySelector('span');const on=()=>{if(t)return;h.classList.add('hold');t=setTimeout(()=>{l.textContent='Saved';h.classList.remove('hold');setTimeout(()=>{l.textContent='Hold to save';},1400)},750)},off=()=>{clearTimeout(t);t=0;h.classList.remove('hold')};
+h.onpointerdown=on;h.onpointerup=h.onpointerleave=h.onpointercancel=h.onblur=off;h.oncontextmenu=e=>e.preventDefault();h.onkeydown=e=>{if((e.key===' '||e.key==='Enter')){e.preventDefault();if(!e.repeat)on()}};h.onkeyup=off}
+}
+</script></body></html>
