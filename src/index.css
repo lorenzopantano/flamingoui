@@ -24,6 +24,10 @@
   --color-bright-foreground: var(--bright-foreground);
   --color-bright-hover: var(--bright-hover);
   --color-bright-line: var(--bright-line);
+  --color-aqua: var(--aqua);
+  --color-aqua-foreground: var(--aqua-foreground);
+  --color-aqua-hover: var(--aqua-hover);
+  --color-aqua-ink: var(--aqua-ink);
   --color-switch-on: var(--switch-on);
   --color-switch-line: var(--switch-line);
   --color-menu-from: var(--menu-from);
@@ -116,6 +120,10 @@
   --bright-foreground: #1c1024;
   --bright-hover: #f6eaf1;
   --bright-line: #1f243859;
+  --aqua: #43d5dc;
+  --aqua-foreground: #08222a;
+  --aqua-hover: #22bcc5;
+  --aqua-ink: #0b6870;
   --switch-on: #ffb9d0;
   --switch-line: #1f2438;
   --menu-from: #f1eaf3;
@@ -169,6 +177,10 @@
   --bright-foreground: #1c1024;
   --bright-hover: #e4dae7;
   --bright-line: transparent;
+  --aqua: #45dce0;
+  --aqua-foreground: #08222a;
+  --aqua-hover: #82eaec;
+  --aqua-ink: #45dce0;
   --switch-on: #ffb9d0;
   --switch-line: #1c1024;
   --menu-from: #432b4f;

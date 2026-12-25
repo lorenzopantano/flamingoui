@@ -100,14 +100,15 @@ type ButtonOptions = {
   size?: VariantProps<typeof buttonVariants>["size"]
   /** `round` is for the icon sizes. */
   shape?: VariantProps<typeof buttonVariants>["shape"]
-  /** Shows this icon in a square block at the end of the button. */
+  /** Shows this icon at the end of the button, in a square block. */
   icon?: React.ReactNode
   /**
    * With `icon`: colour only the block, the whole button, or nothing.
+   * `plain` has no block: the button keeps the one colour of its variant.
    * `disc` drops the box: a label and a round icon, like a controller prompt.
    * Defaults to `none` for the quiet variants and `icon` for the others.
    */
-  fill?: "icon" | "full" | "none" | "disc"
+  fill?: "icon" | "full" | "none" | "plain" | "disc"
 }
 
 const QUIET = ["secondary", "outline", "ghost", "link"]
@@ -125,6 +126,7 @@ function Button({
   const blockFill = icon
     ? (fill ?? (QUIET.includes(variant ?? "default") ? "none" : "icon"))
     : undefined
+  const hasBlock = icon && blockFill !== "disc" && blockFill !== "plain"
 
   return (
     <ButtonPrimitive
@@ -133,8 +135,14 @@ function Button({
       data-fill={blockFill}
       className={(state) =>
         cn(
-          buttonVariants({ variant, size, shape, fill: blockFill }),
-          icon && blockFill !== "disc" && "pr-0",
+          buttonVariants({
+            variant,
+            size,
+            shape,
+            // Plain looks the same as a button without an icon.
+            fill: blockFill === "plain" ? undefined : blockFill,
+          }),
+          hasBlock && "pr-0",
           typeof className === "function" ? className(state) : className
         )
       }
@@ -149,7 +157,7 @@ function Button({
             "grid shrink-0 place-items-center",
             blockFill === "disc"
               ? "size-[calc(var(--button-block)*0.66)] rounded-full bg-(--button-key) text-(--button-on-key) transition-shadow duration-150 group-hover/button:ring-4 group-hover/button:ring-film-edge motion-reduce:transition-none [&_svg]:stroke-3 [&_svg:not([class*='size-'])]:size-[calc(var(--button-block)*0.4)]"
-              : "ml-1 h-full w-(--button-block)",
+              : hasBlock && "ml-1 h-full w-(--button-block)",
             blockFill === "disc" &&
               variant === "accent" &&
               "shadow-[inset_0_0_0_1px_var(--bright-line)]",

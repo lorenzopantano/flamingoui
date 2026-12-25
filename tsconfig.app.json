@@ -27,5 +27,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "brand.json"]
+  "include": ["src", "brand.json", "registry.json"]
 }
