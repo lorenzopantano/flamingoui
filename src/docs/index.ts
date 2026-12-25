@@ -1,0 +1,15 @@
+import { button } from "./button.ts"
+import { holdButton } from "./hold-button.ts"
+import { settingRow } from "./setting-row.ts"
+import { switchDocs } from "./switch.ts"
+import { tabs } from "./tabs.ts"
+import type { PartDocs } from "./types.ts"
+
+/** Every part, in the order of the website, Storybook and the registry. */
+export const docs: Record<string, PartDocs> = {
+  button,
+  "hold-button": holdButton,
+  tabs,
+  switch: switchDocs,
+  "setting-row": settingRow,
+}

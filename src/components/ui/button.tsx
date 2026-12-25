@@ -90,16 +90,25 @@ const buttonVariants = cva(
 )
 
 type ButtonProps = ButtonPrimitive.Props &
-  Omit<VariantProps<typeof buttonVariants>, "fill"> & {
-    /** Shows this icon in a square block at the end of the button. */
-    icon?: React.ReactNode
-    /**
-     * With `icon`: colour only the block, the whole button, or nothing.
-     * `disc` drops the box: a label and a round icon, like a controller prompt.
-     * Defaults to `none` for the quiet variants and `icon` for the others.
-     */
-    fill?: "icon" | "full" | "none" | "disc"
-  }
+  Omit<VariantProps<typeof buttonVariants>, keyof ButtonOptions> &
+  ButtonOptions
+
+type ButtonOptions = {
+  /** `default` is the same as `primary`. */
+  variant?: VariantProps<typeof buttonVariants>["variant"]
+  /** The `icon` sizes are for buttons with only an icon. */
+  size?: VariantProps<typeof buttonVariants>["size"]
+  /** `round` is for the icon sizes. */
+  shape?: VariantProps<typeof buttonVariants>["shape"]
+  /** Shows this icon in a square block at the end of the button. */
+  icon?: React.ReactNode
+  /**
+   * With `icon`: colour only the block, the whole button, or nothing.
+   * `disc` drops the box: a label and a round icon, like a controller prompt.
+   * Defaults to `none` for the quiet variants and `icon` for the others.
+   */
+  fill?: "icon" | "full" | "none" | "disc"
+}
 
 const QUIET = ["secondary", "outline", "ghost", "link"]
 
