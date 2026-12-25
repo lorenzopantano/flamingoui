@@ -739,7 +739,7 @@
       "name": "setting-row",
       "type": "registry:ui",
       "title": "Setting Row",
-      "description": "Rows of settings, moved through with the arrow keys.",
+      "description": "Rows of settings, moved through with the arrow keys, with a panel that explains the selected one.",
       "dependencies": [
         "@base-ui/react",
         "lucide-react"

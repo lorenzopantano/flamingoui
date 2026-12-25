@@ -54,10 +54,10 @@ With an `icon`, `fill` decides the shape:
 ## Other parts
 - **Tabs**: `default` is slanted, for menus. `line` is a pink underline, for screens with a map
 - **Setting rows**: a hairline that fades out to the right. The row you are on turns solid. `keepSelected` always shows one, for game-like menus
+- **Description panel**: capitals title, a thin pink line that fades to the right, then text about the selected setting. Beside the list, or below it on small screens. Give it a minimum height, so that what is below does not jump
 - **Switch**: a pill. On is pale pink with a white knob; off is hollow
 
 ## Still to build, how they should look
-- **Description panel**: capitals title, a thin pink line that fades to the right, then text about the selected setting
 - **Dialog**: a menu surface or dark box, square, title with a pink line, actions at the bottom right
 - **Alert banner**: red, capitals. Mint for a calm notice that needs attention
 - **Tooltip**: dark strip with light text

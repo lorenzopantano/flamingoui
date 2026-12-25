@@ -1,12 +1,58 @@
 "use client"
 
 import * as React from "react"
+import { createPortal } from "react-dom"
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 import { Switch } from "@/components/ui/switch"
 
 const CONTROL = "[data-setting-control]:not([data-disabled])"
+
+/** The place where the selected row writes its description. */
+const MenuContext = React.createContext<{
+  panel: HTMLElement | null
+  setPanel: (panel: HTMLElement | null) => void
+} | null>(null)
+
+/**
+ * A `SettingList` with a `SettingDescription` beside it, or below it on small
+ * screens. The list inside always shows a selected row.
+ */
+function SettingMenu({ className, ...props }: React.ComponentProps<"div">) {
+  const [panel, setPanel] = React.useState<HTMLElement | null>(null)
+  const menu = React.useMemo(() => ({ panel, setPanel }), [panel])
+  return (
+    <MenuContext.Provider value={menu}>
+      <div
+        data-slot="setting-menu"
+        className={cn(
+          "grid gap-x-12 gap-y-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]",
+          className
+        )}
+        {...props}
+      />
+    </MenuContext.Provider>
+  )
+}
+
+/**
+ * Shows the label and `description` of the selected row. It is not a live
+ * region: screen readers get the text as the description of the control.
+ */
+function SettingDescription({
+  className,
+  ...props
+}: Omit<React.ComponentProps<"div">, "children" | "ref">) {
+  return (
+    <div
+      ref={React.useContext(MenuContext)?.setPanel}
+      data-slot="setting-description"
+      className={cn("min-w-0", className)}
+      {...props}
+    />
+  )
+}
 
 /** The row used last, for lists that always show a selected row. */
 const SelectionContext = React.createContext<{
@@ -16,22 +62,39 @@ const SelectionContext = React.createContext<{
 
 /**
  * Up and Down move between the rows inside. Tab still works too.
- * With `keepSelected` one row always looks selected, as in a game menu.
+ * With `keepSelected` one row always looks selected, as in a game menu. This is
+ * the default inside a `SettingMenu`.
  */
 function SettingList({
   className,
   onKeyDown,
-  keepSelected = false,
+  ref,
+  children,
+  keepSelected,
   ...props
 }: React.ComponentProps<"div"> & { keepSelected?: boolean }) {
-  const [selected, select] = React.useState<string | null>(null)
+  const inMenu = React.useContext(MenuContext) !== null
+  const keep = keepSelected ?? inMenu
+  const list = React.useRef<HTMLDivElement>(null)
+  React.useImperativeHandle(ref, () => list.current!)
+  const [used, select] = React.useState<string | null>(null)
+  const [first, setFirst] = React.useState<string | null>(null)
+  const selected = used ?? first
   const selection = React.useMemo(() => ({ selected, select }), [selected])
 
+  // Until a row is used, the first one is selected. Rows can come and go.
+  React.useLayoutEffect(() => {
+    const row = list.current?.querySelector<HTMLElement>("[data-setting]")
+    setFirst(row?.dataset.setting ?? null)
+  }, [children])
+
   return (
-    <SelectionContext.Provider value={keepSelected ? selection : null}>
+    <SelectionContext.Provider value={keep ? selection : null}>
       <div
+        ref={list}
         data-slot="setting-list"
-        data-untouched={keepSelected && selected === null ? "" : undefined}
+        // Only for HTML from a server, before the effect above has run.
+        data-untouched={keep && selected === null ? "" : undefined}
         className={cn("group/setting-list flex flex-col", className)}
         onKeyDown={(event) => {
           onKeyDown?.(event)
@@ -51,7 +114,9 @@ function SettingList({
           ]?.focus()
         }}
         {...props}
-      />
+      >
+        {children}
+      </div>
     </SelectionContext.Provider>
   )
 }
@@ -60,9 +125,48 @@ function SettingList({
 function useRowSelection(id: string) {
   const list = React.useContext(SelectionContext)
   return {
+    "data-setting": id,
     "data-current": list?.selected === id ? "" : undefined,
     onFocus: () => list?.select(id),
   }
+}
+
+/** The text for screen readers and, for the selected row, the panel. */
+function RowDescription(props: {
+  id: string
+  row: string
+  label: React.ReactNode
+  children: React.ReactNode
+}) {
+  const panel = React.useContext(MenuContext)?.panel
+  const current = React.useContext(SelectionContext)?.selected === props.row
+  return (
+    <>
+      {props.children && (
+        <span id={props.id} hidden>
+          {props.children}
+        </span>
+      )}
+      {panel &&
+        current &&
+        createPortal(
+          <>
+            <div
+              data-slot="setting-description-title"
+              className="bg-[linear-gradient(90deg,var(--primary),transparent)] bg-size-[100%_1px] bg-bottom bg-no-repeat pb-2 font-heading text-2xl font-bold uppercase"
+            >
+              {props.label}
+            </div>
+            {props.children && (
+              <div data-slot="setting-description-text" className="pt-4">
+                {props.children}
+              </div>
+            )}
+          </>,
+          panel
+        )}
+    </>
+  )
 }
 
 const line =
@@ -81,11 +185,21 @@ const rowClass = cn(
 type SettingSwitchProps = Omit<
   React.ComponentProps<typeof Switch>,
   "children"
-> & { label: React.ReactNode }
+> & {
+  label: React.ReactNode
+  /** Explains the setting, in the `SettingDescription` of the menu. */
+  description?: React.ReactNode
+}
 
 /** A setting that is on or off. A press anywhere on the row changes it. */
-function SettingSwitch({ label, className, ...props }: SettingSwitchProps) {
+function SettingSwitch({
+  label,
+  description,
+  className,
+  ...props
+}: SettingSwitchProps) {
   const labelId = React.useId()
+  const descriptionId = React.useId()
   return (
     <label
       {...useRowSelection(labelId)}
@@ -97,10 +211,14 @@ function SettingSwitch({ label, className, ...props }: SettingSwitchProps) {
       </span>
       <Switch
         aria-labelledby={labelId}
+        aria-describedby={description ? descriptionId : undefined}
         data-setting-control=""
         className="focus-visible:outline-none"
         {...props}
       />
+      <RowDescription id={descriptionId} row={labelId} label={label}>
+        {description}
+      </RowDescription>
     </label>
   )
 }
@@ -110,6 +228,8 @@ type SettingSelectProps = Omit<
   "onChange" | "defaultValue"
 > & {
   label: React.ReactNode
+  /** Explains the setting, in the `SettingDescription` of the menu. */
+  description?: React.ReactNode
   options: readonly string[]
   value?: string
   defaultValue?: string
@@ -122,6 +242,7 @@ type SettingSelectProps = Omit<
 /** A setting with a few values. Left and Right change it, and it wraps. */
 function SettingSelect({
   label,
+  description,
   options,
   value,
   defaultValue,
@@ -133,6 +254,7 @@ function SettingSelect({
   ...props
 }: SettingSelectProps) {
   const labelId = React.useId()
+  const descriptionId = React.useId()
   const control = React.useRef<HTMLSpanElement>(null)
   const selection = useRowSelection(labelId)
   const [inner, setInner] = React.useState(defaultValue ?? options[0])
@@ -181,6 +303,7 @@ function SettingSelect({
         role="slider"
         tabIndex={disabled ? -1 : 0}
         aria-labelledby={labelId}
+        aria-describedby={description ? descriptionId : undefined}
         aria-valuemin={1}
         aria-valuemax={options.length}
         aria-valuenow={index + 1}
@@ -213,12 +336,17 @@ function SettingSelect({
         {arrow(-1, previousLabel, <ChevronLeftIcon />)}
         {arrow(1, nextLabel, <ChevronRightIcon />)}
       </span>
+      <RowDescription id={descriptionId} row={labelId} label={label}>
+        {description}
+      </RowDescription>
     </div>
   )
 }
 
 export {
+  SettingMenu,
   SettingList,
+  SettingDescription,
   SettingSwitch,
   SettingSelect,
   type SettingSwitchProps,
