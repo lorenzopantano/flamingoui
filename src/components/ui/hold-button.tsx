@@ -113,7 +113,7 @@ function HoldButton({
         data-armed={armed || undefined}
         className={(state) =>
           cn(
-            "group/hold inline-flex h-12 shrink-0 cursor-pointer touch-manipulation items-center gap-3 pr-1 font-heading text-[22px] leading-none font-bold tracking-[0.03em] whitespace-nowrap text-foreground uppercase select-none [-webkit-touch-callout:none] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-foreground disabled:pointer-events-none disabled:opacity-40",
+            "group/hold inline-flex h-12 shrink-0 cursor-pointer touch-manipulation items-center gap-3 pr-1 font-heading text-[22px] leading-none font-medium tracking-[0.03em] whitespace-nowrap text-foreground uppercase select-none [-webkit-touch-callout:none] focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-foreground disabled:pointer-events-none disabled:opacity-40",
             variant === "destructive" &&
               "[--button-key:var(--destructive)] [--button-on-key:var(--destructive-foreground)]",
             typeof className === "function" ? className(state) : className

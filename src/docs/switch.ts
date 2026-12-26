@@ -24,7 +24,7 @@ export const switchDocs: PartDocs = {
     { on: "switch", name: "data-size", meaning: "`default` or `sm`" },
   ],
   behaviours: [
-    "Off is hollow and follows the text colour, so it shows on any background.",
+    "The knob is white with a dark outline, on and off, so it shows on any background.",
     "Put it inside a `label`, or give it an `aria-label`.",
   ],
 }

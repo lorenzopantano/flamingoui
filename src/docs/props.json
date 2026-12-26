@@ -755,5 +755,160 @@
         }
       ]
     }
+  ],
+  "card": [
+    {
+      "name": "Card",
+      "description": "A dark panel that lets a little of the map or picture behind it through.",
+      "props": [
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\"",
+          "default": "default",
+          "required": false,
+          "description": "`sm` has less space inside.",
+          "from": "own"
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"pink\" | \"violet\" | \"yellow\" | \"green\" | \"blue\" | \"aqua\" | null",
+          "required": false,
+          "description": "The colour of the line on top and of the icon: one for each kind of thing.",
+          "from": "own"
+        }
+      ]
+    },
+    {
+      "name": "CardStrip",
+      "description": "A solid strip above the header, for who or where it comes from.",
+      "props": []
+    },
+    {
+      "name": "CardHeader",
+      "description": "Holds the icon, title, description and action.",
+      "props": []
+    },
+    {
+      "name": "CardIcon",
+      "description": "A square in the colour of the card, with an icon.",
+      "props": []
+    },
+    {
+      "name": "CardTitle",
+      "description": "The title, in capitals.",
+      "props": []
+    },
+    {
+      "name": "CardDescription",
+      "description": "The text below the title.",
+      "props": []
+    },
+    {
+      "name": "CardAction",
+      "description": "A button at the end of the title.",
+      "props": []
+    },
+    {
+      "name": "CardContent",
+      "description": "Anything else.",
+      "props": []
+    },
+    {
+      "name": "CardStats",
+      "description": "A list of facts, with thin lines in between.",
+      "props": []
+    },
+    {
+      "name": "CardStat",
+      "description": "One fact: a label at the left, its value at the right.",
+      "props": [
+        {
+          "name": "label",
+          "type": "ReactNode",
+          "required": true,
+          "description": "What the value is about.",
+          "from": "own"
+        },
+        {
+          "name": "tone",
+          "type": "\"default\" | \"positive\" | \"negative\"",
+          "default": "default",
+          "required": false,
+          "description": "`positive` is green, for a gain. `negative` is red, for a risk.",
+          "from": "own"
+        }
+      ]
+    },
+    {
+      "name": "CardFooter",
+      "description": "Small capitals at the bottom, one at each side.",
+      "props": []
+    }
+  ],
+  "alert": [
+    {
+      "name": "Alert",
+      "description": "A message in the page. Screen readers read it out when it appears.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"default\" | \"destructive\" | \"notice\" | null",
+          "required": false,
+          "description": "`destructive` is red, for warnings. `notice` is light blue, for calm news.",
+          "from": "own"
+        }
+      ]
+    },
+    {
+      "name": "AlertTitle",
+      "description": "The message, in capitals.",
+      "props": []
+    },
+    {
+      "name": "AlertDescription",
+      "description": "More about it, below the title.",
+      "props": []
+    },
+    {
+      "name": "AlertAction",
+      "description": "A button at the end.",
+      "props": []
+    }
+  ],
+  "dot": [
+    {
+      "name": "Dot",
+      "description": "A small mark for something new, or a place on a map.",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "description": "What it means, for screen readers. Without it, they skip the dot.",
+          "from": "own"
+        },
+        {
+          "name": "pulse",
+          "type": "boolean",
+          "required": false,
+          "description": "Grows and shrinks slowly. Still for people who asked for less movement.",
+          "from": "own"
+        },
+        {
+          "name": "size",
+          "type": "\"default\" | \"sm\" | \"lg\" | null",
+          "required": false,
+          "description": "The size.",
+          "from": "own"
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"aqua\" | \"destructive\" | null",
+          "required": false,
+          "description": "The colour.",
+          "from": "own"
+        }
+      ]
+    }
   ]
 }

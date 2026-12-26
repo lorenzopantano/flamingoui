@@ -94,8 +94,7 @@ const registry = {
       cssVars,
       css: {
         '@import "@fontsource-variable/outfit"': {},
-        '@import "@fontsource/barlow-condensed/600.css"': {},
-        '@import "@fontsource/barlow-condensed/700.css"': {},
+        '@import "@fontsource/barlow-condensed/500.css"': {},
         ...base,
       },
     },
@@ -104,6 +103,15 @@ const registry = {
     ui("tabs", ["@base-ui/react", "class-variance-authority"]),
     ui("switch", ["@base-ui/react"]),
     ui("setting-row", ["@base-ui/react", "lucide-react"], ["switch"]),
+    ui("card", ["class-variance-authority"]),
+    ui("alert", ["class-variance-authority"]),
+    {
+      ...ui("dot", ["class-variance-authority"]),
+      css: {
+        ...base,
+        "@keyframes dot-pulse": { from: { transform: "scale(0.6)" } },
+      },
+    },
   ],
 }
 

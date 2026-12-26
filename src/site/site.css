@@ -1,4 +1,8 @@
 @reference "../index.css";
+:root {
+  --sunset-ink: #1f062b;
+}
+
 @layer components {
   .code pre {
     @apply w-fit min-w-full p-4 pr-14 text-sm leading-relaxed;
@@ -13,11 +17,77 @@
     color: var(--shiki-dark);
   }
 
+  /* Behind the pages. The palms are shades of the background, dark behind
+     light text and light behind dark text, so the text stays readable. */
+  .docs-art,
+  .hero-art {
+    --palm: color-mix(in oklab, var(--menu-to), var(--primary) 16%);
+  }
+  .dark :is(.docs-art, .hero-art) {
+    --palm: color-mix(in oklab, var(--menu-from), black 22%);
+  }
+  .docs-art {
+    @apply pointer-events-none absolute inset-0 -z-10 overflow-clip;
+  }
+  .docs-palm {
+    @apply absolute top-20 -right-24 h-[560px] w-[300px] bg-(--palm);
+    /* The trunk fades out before the panel with the text. */
+    mask:
+      url("./art/palm.svg") top / contain no-repeat,
+      linear-gradient(black 42%, transparent 54%);
+    mask-composite: intersect;
+  }
+  .docs-palm-left,
+  .docs-art > img {
+    @apply hidden;
+  }
+  @media (width >= 80rem) {
+    .docs-art {
+      @apply fixed;
+    }
+    .docs-palm {
+      top: auto;
+      right: -7rem;
+      bottom: 0;
+      width: 58vh;
+      height: 84vh;
+      mask: url("./art/palm.svg") bottom / contain no-repeat;
+    }
+    .docs-palm-left {
+      @apply block;
+      right: auto;
+      left: -9rem;
+      height: 66vh;
+      mask-image: url("./art/palm-far.svg");
+    }
+    .docs-art > img {
+      @apply absolute block;
+      right: max(1rem, calc(50vw - 42rem));
+      bottom: 0;
+      width: auto;
+      /* Stays below the list "On this page". */
+      height: min(50vh, 100vh - 27rem);
+    }
+  }
+
+  /* Where parts are shown: a quiet piece of a menu screen. */
+  .stage {
+    @apply border border-film;
+    background: linear-gradient(
+      20deg,
+      color-mix(in srgb, var(--menu-from) 80%, white),
+      var(--menu-from)
+    );
+  }
+  .dark .stage {
+    background: linear-gradient(20deg, var(--menu-from), var(--menu-shade));
+  }
+
   .prose {
     @apply flex max-w-[65ch] flex-col gap-4;
   }
   .prose h2 {
-    @apply mt-8 scroll-mt-24 font-heading text-3xl font-bold uppercase first:mt-0;
+    @apply mt-10 scroll-mt-24 font-heading text-4xl leading-none font-medium text-title uppercase first:mt-0;
   }
   .prose ul {
     @apply flex list-disc flex-col gap-2 pl-5 marker:text-primary;
@@ -47,7 +117,7 @@
     @apply w-full text-left;
   }
   .prose th {
-    @apply border-b py-2 pr-4 font-heading text-base uppercase;
+    @apply border-b py-2 pr-4 font-heading text-base font-medium uppercase;
   }
   .prose td {
     @apply border-b py-3 pr-4 align-top;

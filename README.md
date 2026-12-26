@@ -1,4 +1,4 @@
-# Flamingo UI (working name)
+# FlamingoUI (working name)
 
 A free, open source web component library built on shadcn, in the style of open-world game menus.
 

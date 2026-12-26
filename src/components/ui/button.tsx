@@ -5,7 +5,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button relative isolate inline-flex shrink-0 cursor-pointer touch-manipulation items-center justify-center overflow-hidden rounded-none border-0 font-heading font-bold tracking-[0.03em] whitespace-nowrap uppercase transition-[background-color,color,scale] duration-150 select-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-foreground active:not-aria-[haspopup]:scale-97 disabled:pointer-events-none disabled:opacity-40 aria-invalid:outline-3 aria-invalid:outline-offset-3 aria-invalid:outline-destructive motion-reduce:transition-none data-disabled:pointer-events-none data-disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "group/button relative isolate inline-flex shrink-0 cursor-pointer touch-manipulation items-center justify-center overflow-hidden rounded-none border-0 font-heading font-medium tracking-[0.03em] whitespace-nowrap uppercase transition-[background-color,color,scale] duration-150 select-none focus-visible:outline-3 focus-visible:outline-offset-3 focus-visible:outline-foreground active:not-aria-[haspopup]:scale-97 disabled:pointer-events-none disabled:opacity-40 aria-invalid:outline-3 aria-invalid:outline-offset-3 aria-invalid:outline-destructive motion-reduce:transition-none data-disabled:pointer-events-none data-disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -157,7 +157,7 @@ function Button({
             "grid shrink-0 place-items-center",
             blockFill === "disc"
               ? "size-[calc(var(--button-block)*0.66)] rounded-full bg-(--button-key) text-(--button-on-key) transition-shadow duration-150 group-hover/button:ring-4 group-hover/button:ring-film-edge motion-reduce:transition-none [&_svg]:stroke-3 [&_svg:not([class*='size-'])]:size-[calc(var(--button-block)*0.4)]"
-              : hasBlock && "ml-1 h-full w-(--button-block)",
+              : hasBlock && "ml-auto h-full w-(--button-block)",
             blockFill === "disc" &&
               variant === "accent" &&
               "shadow-[inset_0_0_0_1px_var(--bright-line)]",

@@ -156,7 +156,7 @@ function RowDescription(props: {
           <>
             <div
               data-slot="setting-description-title"
-              className="bg-[linear-gradient(90deg,var(--primary),transparent)] bg-size-[100%_1px] bg-bottom bg-no-repeat pb-2 font-heading text-2xl font-bold uppercase"
+              className="bg-[linear-gradient(90deg,var(--primary),transparent)] bg-size-[100%_1px] bg-bottom bg-no-repeat pb-2 font-heading text-2xl font-medium uppercase"
             >
               {props.label}
             </div>

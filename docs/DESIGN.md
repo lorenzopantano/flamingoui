@@ -22,16 +22,23 @@ All in `src/index.css`, for light and dark. shadcn's own names are kept. Added:
 | `box` | Dark box behind a button with an icon block |
 | `bright`, `bright-foreground`, `bright-hover`, `bright-line` | White `accent`. The line is only visible in light mode |
 | `aqua`, `aqua-foreground`, `aqua-hover`, `aqua-ink` | Light blue: routes, the ring of the chosen pin, calm notices. As text or a thin line always `aqua-ink` |
-| `switch-on`, `switch-line` | Pale pink track and dark outline of the switch |
-| `menu-from`, `menu-to`, `menu-shade` | Background of menu screens and its palms |
+| `alarm`, `alarm-foreground`, `alarm-line` | The red banner: softer than `destructive`, with a lighter hairline |
+| `pink`, `violet`, `yellow`, `green`, `blue` | With `aqua`, the main colours: one for each kind of thing. The same in light and dark. As a surface or a line with a dark outline, never as text in light mode |
+| `sunset-blue`, `sunset-violet`, `sunset-pink`, `sunset-coral`, `sunset-amber` | A sunset from top to bottom, for gradients and large blocks of colour. The same in light and dark. Never as text |
+| `ink` | Icons on a main colour |
+| `positive`, `negative` | Values: a gain or a risk |
+| `panel`, `panel-fade`, `panel-line` | The card: its surface, how see-through it gets at the right, and the outline of its coloured line |
+| `title` | Titles in a card, a little stronger than text |
+| `switch-on`, `switch-off`, `switch-line` | Pale pink or grey track, and the dark outline of the switch |
+| `menu-from`, `menu-middle`, `menu-to`, `menu-shade` | Background of menu screens and its palms |
 
 shadcn's `--accent` is a quiet hover surface. It is not the `accent` button, which uses `bright`.
 
-Selected is white in dark mode and dark slate in light mode. The light version is our own invention.
+**Dark is the main version**, closest to the inspiration. Light is our own invention: selected is white in dark mode and near-black in light mode.
 
 ## Type
-- Headings, tabs and buttons: Barlow Condensed, 600 or 700, capitals
-- Everything else: Outfit
+- Headings, tabs and buttons: Barlow Condensed, 500, capitals. No other weight is installed
+- Everything else: Outfit, 400
 
 ## Buttons
 
@@ -55,16 +62,17 @@ With an `icon`, `fill` decides the shape:
 `HoldButton` is for actions that cannot be undone. Hold until the ring is full, or press once and press again.
 
 ## Other parts
-- **Tabs**: `default` is slanted, for menus. `line` is a pink underline, for screens with a map
+- **Tabs**: `default` is slanted, for menus. The outer ends of the row are straight, in line with what is below. `line` is a pink underline, for screens with a map
 - **Setting rows**: a hairline that fades out to the right. The row you are on turns solid. `keepSelected` always shows one, for game-like menus
 - **Description panel**: capitals title, a thin pink line that fades to the right, then text about the selected setting. Beside the list, or below it on small screens. Give it a minimum height, so that what is below does not jump
-- **Switch**: a pill. On is pale pink with a white knob; off is hollow
+- **Switch**: a pill. The knob is white with a dark outline and fills the height; on is a pale pink track, off is grey
+- **Alert**: flat, capitals, with a thin lighter line. Red for a warning, light blue (`aqua`) for calm news
+- **Card**: a dark panel, a little see-through towards the right, with a line on top and an icon tile in exactly the same colour. The line has a thin dark outline, so it shows on any background. Optional strip above the title, facts with thin lines in between, and small capitals at the bottom
+- **Dot**: round, with a dark outline, in three sizes
 
 ## Still to build, how they should look
 - **Dialog**: a menu surface or dark box, square, title with a pink line, actions at the bottom right
-- **Alert banner**: red, capitals. Light blue (`aqua`) for a calm notice that needs attention
 - **Tooltip**: dark strip with light text
-- **Card, as on the map**: dark see-through box, capitals title, text, two small capitals labels at the bottom left and right
 - **Turn panel**: dark box with two lines of text and a black arrow on a pink square
 - **Pins**: small rounded squares with a point; the chosen one is a pink circle with an `aqua` ring. The other pin colours are in `start/theme.json`
 - Screens with a map are dark blue. Screens without are purple with palm silhouettes
