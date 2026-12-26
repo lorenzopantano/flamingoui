@@ -8,6 +8,7 @@ import { field } from "./field.ts"
 import { holdButton } from "./hold-button.ts"
 import { input } from "./input.ts"
 import { label } from "./label.ts"
+import { list } from "./list.ts"
 import { objective } from "./objective.ts"
 import { settingRow } from "./setting-row.ts"
 import { switchDocs } from "./switch.ts"
@@ -25,6 +26,7 @@ export const docs: Record<string, PartDocs> = {
   label,
   field,
   "setting-row": settingRow,
+  list,
   dialog,
   "alert-dialog": alertDialog,
   tooltip,

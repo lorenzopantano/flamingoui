@@ -848,6 +848,217 @@
       ]
     }
   ],
+  "list": [
+    {
+      "name": "List",
+      "description": "Rows to choose from: pages to go to, or things to do.",
+      "props": []
+    },
+    {
+      "name": "ListItem",
+      "description": "One row. A button, or a link with `render`. The row with `aria-current` is solid, which the links of most routers set by themselves.",
+      "props": [
+        {
+          "name": "detail",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Something short at the right, such as a number or a distance.",
+          "from": "own"
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Shown before the text. Screen readers skip it.",
+          "from": "own"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}>",
+          "required": false,
+          "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
+          "from": "base-ui"
+        }
+      ]
+    },
+    {
+      "name": "ListRadioGroup",
+      "description": "Rows of which one is chosen. The arrow keys move the choice.",
+      "props": [
+        {
+          "name": "className",
+          "type": "string | ((state: RadioGroupState) => string)",
+          "required": false,
+          "description": "CSS class applied to the element, or a function that returns a class based on the component's state.",
+          "from": "base-ui"
+        },
+        {
+          "name": "defaultValue",
+          "type": "any",
+          "required": false,
+          "description": "The uncontrolled value of the radio button that should be initially selected. To render a controlled radio group, use the `value` prop instead.",
+          "from": "base-ui"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether the component should ignore user interaction.",
+          "from": "base-ui"
+        },
+        {
+          "name": "form",
+          "type": "string",
+          "required": false,
+          "description": "Identifies the form that owns the radio inputs. Useful when the radio group is rendered outside the form.",
+          "from": "base-ui"
+        },
+        {
+          "name": "inputRef",
+          "type": "Ref<HTMLInputElement>",
+          "required": false,
+          "description": "A ref to access the hidden input element.",
+          "from": "base-ui"
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "description": "Identifies the field when a form is submitted.",
+          "from": "base-ui"
+        },
+        {
+          "name": "onValueChange",
+          "type": "((value: any, eventDetails: { reason: \"none\"; event: Event; cancel: () => void; allowPropagation: () => void; isCanceled: boolean; isPropagationAllowed: boolean; trigger: Element; }) => void)",
+          "required": false,
+          "description": "Callback fired when the value changes.",
+          "from": "base-ui"
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether the user should be unable to select a different radio button in the group.",
+          "from": "base-ui"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, RadioGroupState>",
+          "required": false,
+          "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
+          "from": "base-ui"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether the user must choose a value before submitting a form.",
+          "from": "base-ui"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state: RadioGroupState) => CSSProperties)",
+          "required": false,
+          "description": "Style applied to the element, or a function that returns a style object based on the component's state.",
+          "from": "base-ui"
+        },
+        {
+          "name": "value",
+          "type": "any",
+          "required": false,
+          "description": "The controlled value of the radio item that should be currently selected. To render an uncontrolled radio group, use the `defaultValue` prop instead.",
+          "from": "base-ui"
+        }
+      ]
+    },
+    {
+      "name": "ListRadioItem",
+      "description": "One of the choices. The chosen one is solid.",
+      "props": [
+        {
+          "name": "detail",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Something short at the right, such as a number or a distance.",
+          "from": "own"
+        },
+        {
+          "name": "icon",
+          "type": "ReactNode",
+          "required": false,
+          "description": "Shown before the text. Screen readers skip it.",
+          "from": "own"
+        },
+        {
+          "name": "value",
+          "type": "any",
+          "required": true,
+          "description": "The unique identifying value of the radio in a group.",
+          "from": "base-ui"
+        },
+        {
+          "name": "className",
+          "type": "string | ((state: RadioRootState) => string)",
+          "required": false,
+          "description": "CSS class applied to the element, or a function that returns a class based on the component's state.",
+          "from": "base-ui"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the component should ignore user interaction.",
+          "from": "base-ui"
+        },
+        {
+          "name": "inputRef",
+          "type": "Ref<HTMLInputElement>",
+          "required": false,
+          "description": "A ref to access the hidden input element.",
+          "from": "base-ui"
+        },
+        {
+          "name": "nativeButton",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "Whether the component renders a native `<button>` element when replacing it via the `render` prop. Set to `true` if the rendered element is a native button.",
+          "from": "base-ui"
+        },
+        {
+          "name": "readOnly",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the user should be unable to select the radio button.",
+          "from": "base-ui"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, RadioRootState>",
+          "required": false,
+          "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
+          "from": "base-ui"
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "description": "Whether the user must choose a value before submitting a form.",
+          "from": "base-ui"
+        },
+        {
+          "name": "style",
+          "type": "CSSProperties | ((state: RadioRootState) => CSSProperties)",
+          "required": false,
+          "description": "Style applied to the element, or a function that returns a style object based on the component's state.",
+          "from": "base-ui"
+        }
+      ]
+    }
+  ],
   "dialog": [
     {
       "name": "Dialog",

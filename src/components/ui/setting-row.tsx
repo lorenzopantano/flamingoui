@@ -172,17 +172,10 @@ function RowDescription(props: {
   )
 }
 
-const line =
-  "bg-[linear-gradient(90deg,var(--film-edge),transparent)] bg-size-[100%_1px] bg-bottom bg-no-repeat not-focus-within:not-data-current:hover:bg-film"
-const solid = [
-  "focus-within:bg-[linear-gradient(100deg,var(--selected)_45%,var(--selected-fade))] focus-within:bg-size-[100%_100%] focus-within:text-selected-foreground",
-  "data-current:bg-[linear-gradient(100deg,var(--selected)_45%,var(--selected-fade))] data-current:bg-size-[100%_100%] data-current:text-selected-foreground",
-  "group-data-untouched/setting-list:first:bg-[linear-gradient(100deg,var(--selected)_45%,var(--selected-fade))] group-data-untouched/setting-list:first:bg-size-[100%_100%] group-data-untouched/setting-list:first:text-selected-foreground",
-]
 const rowClass = cn(
   "relative flex min-h-14 items-center gap-3 pr-1 pl-4 has-focus-visible:z-10 has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-foreground has-data-disabled:opacity-40",
-  line,
-  solid
+  "row-line not-focus-within:not-data-current:hover:bg-film",
+  "group-data-untouched/setting-list:first:row-solid focus-within:row-solid data-current:row-solid"
 )
 
 type SettingSwitchProps = Omit<
