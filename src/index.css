@@ -270,6 +270,20 @@
   }
 }
 
+/* A row of a list or of settings: a line that fades out, and "you are here". */
+@utility row-line {
+  background: linear-gradient(90deg, var(--film-edge), transparent) bottom /
+    100% 1px no-repeat;
+}
+@utility row-solid {
+  background: linear-gradient(
+    100deg,
+    var(--selected) 45%,
+    var(--selected-fade)
+  );
+  color: var(--selected-foreground);
+}
+
 @keyframes dot-pulse {
   from {
     transform: scale(0.6);

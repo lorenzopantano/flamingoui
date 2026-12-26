@@ -61,6 +61,21 @@ const cssVars = {
 }
 const base = { "@layer base": { ":root": buttonVars } }
 
+/** One of our own classes, written as `@utility` in src/index.css. */
+function utility(name) {
+  const body = css.match(new RegExp(`@utility ${name} \\{([^}]+)\\}`))
+  if (!body) throw new Error(`@utility ${name} not found in src/index.css`)
+  return {
+    [`@utility ${name}`]: Object.fromEntries(
+      [...body[1].matchAll(/([\w-]+):\s*([^;]+);/g)].map((m) => [
+        m[1],
+        m[2].replace(/\s+/g, " "),
+      ])
+    ),
+  }
+}
+const rows = { ...base, ...utility("row-line"), ...utility("row-solid") }
+
 const ui = (name, dependencies, uses = []) => ({
   name,
   type: "registry:ui",
@@ -105,7 +120,11 @@ const registry = {
     ui("input", ["@base-ui/react"]),
     ui("label", []),
     ui("field", ["class-variance-authority"], ["label"]),
-    ui("setting-row", ["@base-ui/react", "lucide-react"], ["switch"]),
+    {
+      ...ui("setting-row", ["@base-ui/react", "lucide-react"], ["switch"]),
+      css: rows,
+    },
+    { ...ui("list", ["@base-ui/react"]), css: rows },
     ui(
       "dialog",
       ["@base-ui/react", "class-variance-authority", "lucide-react"],

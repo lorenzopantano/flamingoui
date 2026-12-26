@@ -64,6 +64,7 @@ With an `icon`, `fill` decides the shape:
 ## Other parts
 - **Tabs**: `default` is slanted, for menus. The outer ends of the row are straight, in line with what is below. `line` is a pink underline, for screens with a map
 - **Setting rows**: a hairline that fades out to the right. The row you are on turns solid. `keepSelected` always shows one, for game-like menus
+- **List**: the same rows without a value, for links, buttons or one choice, with an icon and a detail. The page you are on, or the choice, is solid. Both use `row-line` and `row-solid` from `src/index.css`
 - **Description panel**: capitals title, a thin pink line that fades to the right, then text about the selected setting. Beside the list, or below it on small screens. Give it a minimum height, so that what is below does not jump
 - **Switch**: a pill. The knob is white with a dark outline and fills the height; on is a pale pink track, off is grey
 - **Input**: a see-through film with a line below it. It turns solid while you are in it, like a setting row, with the same fade to the right. A wrong value has a red line (`negative`) all around

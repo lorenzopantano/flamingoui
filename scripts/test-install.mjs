@@ -4,6 +4,7 @@ import { execFileSync } from "node:child_process"
 import {
   cpSync,
   mkdtempSync,
+  readdirSync,
   readFileSync,
   rmSync,
   writeFileSync,
@@ -54,6 +55,25 @@ export default App
 `
   )
   run(app, "pnpm", "build")
+
+  // A class that shadcn did not install would be missing without an error.
+  const assets = join(app, "dist/assets")
+  const built = readdirSync(assets)
+    .filter((file) => file.endsWith(".css"))
+    .map((file) => readFileSync(join(assets, file), "utf8"))
+    .join("")
+  const own = items.flatMap((item) => Object.keys(item.css ?? {}))
+  for (const rule of new Set(
+    own.filter((key) => /@(utility|keyf)/.test(key))
+  )) {
+    const [kind, name] = rule.split(" ")
+    const found =
+      kind === "@utility"
+        ? new RegExp(`\\.[^{},]*${name}[^{}]*\\{[^}]`).test(built)
+        : built.includes(`@keyframes ${name}`)
+    if (!found) throw new Error(`${rule} is missing after installing`)
+    console.log(`Found ${rule}`)
+  }
   console.log(`Installed and built ${files.length} items`)
 } finally {
   rmSync(folder, { recursive: true, force: true })
