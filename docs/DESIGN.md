@@ -38,7 +38,7 @@ shadcn's `--accent` is a quiet hover surface. It is not the `accent` button, whi
 
 ## Type
 - Headings, tabs and buttons: Barlow Condensed, 500, capitals. No other weight is installed
-- Everything else: Outfit, 400
+- Everything else: Outfit, 400. Only the objective is 500, because it has no surface behind it
 
 ## Buttons
 
@@ -72,6 +72,7 @@ With an `icon`, `fill` decides the shape:
 - **Tooltip**: a small strip with the see-through panel of a card and a hairline around it. No arrow
 - **Alert**: flat, capitals. The border is black or white, whichever suits the variant, a little see-through, and can be left out. Red has a black one. Red for a warning, light blue (`aqua`) for calm news
 - **Card**: a dark panel, a little see-through towards the right, with a line on top and an icon tile in exactly the same colour. The line has a thin dark outline, so it shows on any background. Optional strip above the title, facts with thin lines in between, and small capitals at the bottom
+- **Objective**: one line of text without a surface, with a soft halo in the colour of the page. The goal is in one of the main colours, deeper in light mode. `background` adds a dark fade, for a busy picture. The same kind of task has the same colour here, on its card and in its dialog
 - **Dot**: round, with a dark outline, in three sizes
 
 ## Still to build, how they should look

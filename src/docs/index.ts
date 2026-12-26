@@ -8,6 +8,7 @@ import { field } from "./field.ts"
 import { holdButton } from "./hold-button.ts"
 import { input } from "./input.ts"
 import { label } from "./label.ts"
+import { objective } from "./objective.ts"
 import { settingRow } from "./setting-row.ts"
 import { switchDocs } from "./switch.ts"
 import { tabs } from "./tabs.ts"
@@ -30,4 +31,5 @@ export const docs: Record<string, PartDocs> = {
   card,
   alert,
   dot,
+  objective,
 }

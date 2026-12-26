@@ -2159,5 +2159,49 @@
         }
       ]
     }
+  ],
+  "objective": [
+    {
+      "name": "Objective",
+      "description": "One line that says what to do, over a map or a picture. Another text fades in with a short glow, and screen readers read it out.",
+      "props": [
+        {
+          "name": "background",
+          "type": "boolean",
+          "default": "false",
+          "required": false,
+          "description": "A dark fade behind the text, for a busy picture or video.",
+          "from": "own"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "required": false,
+          "description": "The whole sentence, with the goal between stars: `Go to *the port*`. In place of children, for texts that are translated.",
+          "from": "own"
+        },
+        {
+          "name": "tone",
+          "type": "ObjectiveTone",
+          "default": "pink",
+          "required": false,
+          "description": "The colour of the goal: one for each kind of task.",
+          "from": "own"
+        }
+      ]
+    },
+    {
+      "name": "ObjectiveTarget",
+      "description": "The goal: the words in colour, a deeper one in light mode.",
+      "props": [
+        {
+          "name": "tone",
+          "type": "ObjectiveTone",
+          "required": false,
+          "description": "Another colour than the rest, for a second goal in the same line.",
+          "from": "own"
+        }
+      ]
+    }
   ]
 }
