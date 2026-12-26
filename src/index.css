@@ -16,6 +16,7 @@
   --color-box-foreground: var(--box-foreground);
   --color-film: var(--film);
   --color-film-edge: var(--film-edge);
+  --color-film-hover: var(--film-hover);
   --color-selected: var(--selected);
   --color-selected-foreground: var(--selected-foreground);
   --color-selected-fade: var(--selected-fade);
@@ -133,6 +134,7 @@
   --box-foreground: #ffffff;
   --film: #20212c12;
   --film-edge: #20212c66;
+  --film-hover: #20212c33;
   --selected: #20212c;
   --selected-foreground: #ffffff;
   --selected-fade: #66557f;
@@ -211,6 +213,7 @@
   --box-foreground: #ffffff;
   --film: #ffffff1f;
   --film-edge: #ffffff59;
+  --film-hover: #ffffff33;
   --selected: #f9f9f9;
   --selected-foreground: #1c1024;
   --selected-fade: #a08ba6;

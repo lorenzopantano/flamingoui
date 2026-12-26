@@ -114,7 +114,7 @@ function FieldLabel({
       data-slot="field-label"
       className={cn(
         "group/field-label peer/field-label w-fit group-data-[disabled=true]/field:pointer-events-none group-data-[disabled=true]/field:opacity-40",
-        "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:cursor-pointer has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:bg-film has-[>[data-slot=field]]:p-4 has-[>[data-slot=field]]:hover:bg-film-edge",
+        "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:cursor-pointer has-[>[data-slot=field]]:flex-col has-[>[data-slot=field]]:bg-film has-[>[data-slot=field]]:p-4 has-[>[data-slot=field]]:hover:bg-film-hover",
         className
       )}
       {...props}

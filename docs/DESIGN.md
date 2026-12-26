@@ -18,7 +18,7 @@ All in `src/index.css`, for light and dark. shadcn's own names are kept. Added:
 | Name | Use |
 |---|---|
 | `selected`, `selected-foreground`, `selected-fade` | Active tab and selected row. The row fades to `selected-fade` on the right |
-| `film`, `film-edge` | See-through layer and its hairline: other tabs, `secondary`, key hints |
+| `film`, `film-edge`, `film-hover` | See-through layer, its hairline, and the layer under the pointer: other tabs, `secondary`, key hints |
 | `box` | Dark box behind a button with an icon block |
 | `bright`, `bright-foreground`, `bright-hover`, `bright-line` | White `accent`. The line is only visible in light mode |
 | `aqua`, `aqua-foreground`, `aqua-hover`, `aqua-ink` | Light blue: routes, the ring of the chosen pin, calm notices. As text or a thin line always `aqua-ink` |

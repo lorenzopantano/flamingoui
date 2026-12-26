@@ -118,6 +118,58 @@ test("the active tab keeps its look under the pointer", async ({ page }) => {
   }
 })
 
+/** Contrast of the text on the see-through background, on each surface. */
+const readContrast = (element: Element, layer: string | null) => {
+  const canvas = document.createElement("canvas").getContext("2d", {
+    willReadFrequently: true,
+  })!
+  const root = getComputedStyle(document.documentElement)
+  const light = (...colours: string[]) => {
+    for (const colour of colours) {
+      canvas.fillStyle = colour
+      canvas.fillRect(0, 0, 1, 1)
+    }
+    const [r, g, b] = [...canvas.getImageData(0, 0, 1, 1).data].map((byte) => {
+      const v = byte / 255
+      return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4
+    })
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+  }
+  const { color } = getComputedStyle(element)
+  const { backgroundColor } = getComputedStyle(element, layer)
+  return ["--background", "--menu-from", "--menu-middle"].map((name) => {
+    const surface = root.getPropertyValue(name)
+    const [low, high] = [
+      light(surface, backgroundColor),
+      light(surface, backgroundColor, color),
+    ].sort((a, b) => a - b)
+    return (high + 0.05) / (low + 0.05)
+  })
+}
+
+for (const theme of ["dark", "light"] as const)
+  test(`quiet controls stay readable under the pointer in ${theme}`, async ({
+    page,
+  }) => {
+    await choose(page, theme)
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    for (const [part, control, layer] of [
+      ["dialog", page.getByRole("button", { name: "Rename" }), null],
+      ["tabs", page.getByRole("tab", { name: "Look" }), "::before"],
+    ] as const) {
+      await page.goto(partPath(part), { waitUntil: "networkidle" })
+      const background = () =>
+        control
+          .first()
+          .evaluate((e, l) => getComputedStyle(e, l).backgroundColor, layer)
+      const before = await background()
+      await control.first().hover()
+      expect(await background()).not.toBe(before)
+      const contrast = await control.first().evaluate(readContrast, layer)
+      expect(Math.min(...contrast)).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
 test("a real pointer can hold the hold button", async ({ page }) => {
   await page.goto(partPath("hold-button"))
   const button = page.getByRole("button", { name: "Hold to save" }).first()
