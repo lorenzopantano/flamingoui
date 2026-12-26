@@ -14,6 +14,16 @@ export const dialog: PartDocs = {
   examples: [
     { name: "default", title: "Default" },
     {
+      name: "card",
+      title: "Like a card",
+      note: '`variant="card"` has the panel of a card. `tone` is the colour of the line and of the icon.',
+    },
+    {
+      name: "tones",
+      title: "Tones",
+      note: "The same colours as the card. Use one for each kind of thing, and say in words what it is.",
+    },
+    {
       name: "form",
       title: "With a form",
       note: "Keep `open` yourself, and close it once the form is saved.",
@@ -29,6 +39,12 @@ export const dialog: PartDocs = {
     { keys: ["Tab"], does: "Moves through the dialog, and stays inside" },
   ],
   attributes: [
+    {
+      on: "dialog-content",
+      name: "data-variant",
+      meaning: "`default` or `card`",
+    },
+    { on: "dialog-content", name: "data-tone", meaning: "The colour" },
     { on: "dialog-content", name: "data-open", meaning: "Present when open" },
     {
       on: "dialog-content",
@@ -44,8 +60,9 @@ export const dialog: PartDocs = {
   behaviours: [
     "Focus goes to the first control inside, and back to where it was after closing.",
     "A press outside closes it. The page behind does not scroll.",
-    "Part names are the same as in shadcn. `DialogBody` is added.",
+    "Part names are the same as in shadcn. `DialogBody` and `DialogMedia` are added.",
     "`closeLabel` is the name of the cross and the text of the close button, for translation.",
+    'Without `variant="card"`, a `tone` colours the line below the title.',
     "It always needs a `DialogTitle`. Screen readers read it first.",
   ],
 }

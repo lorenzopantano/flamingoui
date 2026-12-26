@@ -2234,11 +2234,16 @@
       "description": "A question that needs an answer before going on.",
       "dependencies": [
         "@base-ui/react",
-        "class-variance-authority"
+        "class-variance-authority",
+        "lucide-react"
       ],
       "files": [
         {
           "path": "src/components/ui/alert-dialog.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "src/components/ui/dialog.tsx",
           "type": "registry:ui"
         },
         {

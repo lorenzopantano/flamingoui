@@ -136,9 +136,12 @@ for (const theme of ["dark", "light"] as const)
     await page.setViewportSize({ width: 375, height: 560 })
     for (const [part, name] of [
       ["dialog", "Show the route"],
+      ["dialog", "Show the lighthouse"],
+      ["dialog", "Green"],
       ["dialog", "Rename"],
       ["dialog", "Read the rules"],
       ["alert-dialog", "Stop the route"],
+      ["alert-dialog", "Skip the stop"],
       ["alert-dialog", "Delete all trips"],
       ["alert-dialog", "Sign out"],
     ]) {

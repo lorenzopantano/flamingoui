@@ -18,6 +18,11 @@ export const alertDialog: PartDocs = {
       note: "Name the action on the button, not “OK” or “Yes”.",
     },
     {
+      name: "card",
+      title: "Like a card",
+      note: "`variant` and `tone` are the same as those of the dialog.",
+    },
+    {
       name: "hold",
       title: "Cannot be undone",
       note: "A `HoldButton` as the action, so that a quick press does nothing.",
@@ -29,6 +34,12 @@ export const alertDialog: PartDocs = {
     { keys: ["Tab"], does: "Moves through the dialog, and stays inside" },
   ],
   attributes: [
+    {
+      on: "alert-dialog-content",
+      name: "data-variant",
+      meaning: "`default` or `card`",
+    },
+    { on: "alert-dialog-content", name: "data-tone", meaning: "The colour" },
     {
       on: "alert-dialog-content",
       name: "data-open",

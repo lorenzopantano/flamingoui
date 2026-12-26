@@ -113,8 +113,8 @@ const registry = {
     ),
     ui(
       "alert-dialog",
-      ["@base-ui/react", "class-variance-authority"],
-      ["button"]
+      ["@base-ui/react", "class-variance-authority", "lucide-react"],
+      ["dialog", "button"]
     ),
     ui("card", ["class-variance-authority"]),
     ui("alert", ["class-variance-authority"]),

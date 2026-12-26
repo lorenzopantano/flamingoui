@@ -5,6 +5,7 @@ import { AlertDialog as AlertDialogPrimitive } from "@base-ui/react/alert-dialog
 
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
+import { dialogVariants, type DialogLook } from "@/components/ui/dialog"
 
 /** Keeps the parts together, and whether the dialog is open. */
 function AlertDialog({ ...props }: AlertDialogPrimitive.Root.Props) {
@@ -45,20 +46,26 @@ function AlertDialogOverlay({
 /** The dialog itself. A press outside does not close it. */
 function AlertDialogContent({
   className,
+  variant,
+  tone,
   size = "default",
   ...props
-}: AlertDialogPrimitive.Popup.Props & {
-  /** `sm` is for a short question, with both buttons beside each other. */
-  size?: "default" | "sm"
-}) {
+}: AlertDialogPrimitive.Popup.Props &
+  DialogLook & {
+    /** `sm` is for a short question, with both buttons beside each other. */
+    size?: "default" | "sm"
+  }) {
   return (
     <AlertDialogPortal>
-      <AlertDialogOverlay />
+      <AlertDialogOverlay className={cn(variant === "card" && "bg-black/45")} />
       <AlertDialogPrimitive.Popup
         data-slot="alert-dialog-content"
+        data-variant={variant ?? "default"}
+        data-tone={tone ?? "default"}
         data-size={size}
         className={cn(
-          "group/alert-dialog-content fixed inset-0 z-50 m-auto flex h-fit max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] flex-col gap-6 overflow-y-auto overscroll-contain border border-film-edge bg-linear-to-tr from-menu-from to-menu-middle p-5 text-base text-foreground duration-150 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-white data-[size=default]:max-w-lg data-[size=sm]:max-w-sm motion-reduce:animate-none! data-[size=default]:sm:p-6 data-open:animate-in data-open:fade-in-0 data-open:slide-in-from-bottom-3 data-closed:animate-out data-closed:fade-out-0",
+          dialogVariants({ variant, tone }),
+          "group/alert-dialog-content data-[size=sm]:max-w-sm data-[size=sm]:sm:px-5 data-[size=sm]:sm:pb-5",
           className
         )}
         {...props}
@@ -76,7 +83,7 @@ function AlertDialogHeader({
     <div
       data-slot="alert-dialog-header"
       className={cn(
-        "grid gap-4 has-data-[slot=alert-dialog-media]:grid-cols-[auto_minmax(0,1fr)]",
+        "grid gap-4 group-data-[variant=card]/alert-dialog-content:items-center has-data-[slot=alert-dialog-media]:grid-cols-[auto_minmax(0,1fr)]",
         className
       )}
       {...props}
@@ -111,7 +118,7 @@ function AlertDialogMedia({
       aria-hidden="true"
       data-slot="alert-dialog-media"
       className={cn(
-        "row-span-2 grid size-12 place-items-center bg-primary text-primary-foreground *:[svg:not([class*='size-'])]:size-6",
+        "row-span-2 grid size-12 place-items-center bg-(--dialog-color,var(--primary)) text-(--dialog-ink,var(--primary-foreground)) group-data-[variant=card]/alert-dialog-content:row-span-1 *:[svg:not([class*='size-'])]:size-6",
         className
       )}
       {...props}
@@ -119,7 +126,7 @@ function AlertDialogMedia({
   )
 }
 
-/** The question, with a thin pink line below it. */
+/** The question, with a thin line below it. A card has no line. */
 function AlertDialogTitle({
   className,
   ...props
@@ -128,7 +135,7 @@ function AlertDialogTitle({
     <AlertDialogPrimitive.Title
       data-slot="alert-dialog-title"
       className={cn(
-        "bg-[linear-gradient(90deg,var(--primary),transparent)] bg-size-[100%_1px] bg-bottom bg-no-repeat pb-2 font-heading text-3xl leading-tight font-medium text-title uppercase",
+        "bg-[linear-gradient(90deg,var(--dialog-color,var(--primary)),transparent)] bg-size-[100%_1px] bg-bottom bg-no-repeat pb-2 font-heading text-3xl leading-tight font-medium text-title uppercase group-data-[variant=card]/alert-dialog-content:bg-none group-data-[variant=card]/alert-dialog-content:pb-0",
         className
       )}
       {...props}
@@ -145,7 +152,7 @@ function AlertDialogDescription({
     <AlertDialogPrimitive.Description
       data-slot="alert-dialog-description"
       className={cn(
-        "leading-relaxed *:[a]:underline *:[a]:underline-offset-4",
+        "leading-relaxed group-data-[variant=card]/alert-dialog-content:col-span-full *:[a]:underline *:[a]:underline-offset-4",
         className
       )}
       {...props}

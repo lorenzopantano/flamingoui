@@ -12,6 +12,7 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
+import type { DialogLook } from "@/components/ui/dialog"
 import { example, playground, settled } from "./story"
 
 export default { title: "Alert Dialog", parameters: { part: "alert-dialog" } }
@@ -50,6 +51,7 @@ export const Default = example(
     })
   }
 )
+export const Card = example("alert-dialog", "card")
 export const Hold = example(
   "alert-dialog",
   "hold",
@@ -72,7 +74,11 @@ export const Small = example("alert-dialog", "small")
 export const Playground = playground(
   "alert-dialog",
   ["AlertDialogContent"],
-  { size: "default" as "default" | "sm" },
+  {
+    variant: "card" as DialogLook["variant"],
+    tone: "pink" as DialogLook["tone"],
+    size: "default" as "default" | "sm",
+  },
   (args) => (
     <AlertDialog>
       <AlertDialogTrigger render={<Button />}>Open</AlertDialogTrigger>

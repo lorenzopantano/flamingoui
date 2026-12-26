@@ -10,6 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
+  type DialogLook,
 } from "@/components/ui/dialog"
 import { example, playground } from "./story"
 
@@ -50,6 +51,18 @@ export const Default = example(
     })
   }
 )
+export const Card = example("dialog", "card", async ({ canvas, userEvent }) => {
+  await userEvent.click(
+    canvas.getByRole("button", { name: "Show the lighthouse" })
+  )
+  const dialog = await screen.findByRole("dialog", { name: "Old lighthouse" })
+  const media = dialog.querySelector("[data-slot=dialog-media]")!
+  // The line and the square with the icon have exactly the same colour.
+  await expect(getComputedStyle(dialog).backgroundImage).toContain(
+    getComputedStyle(media).backgroundColor
+  )
+})
+export const Tones = example("dialog", "tones")
 export const Form = example("dialog", "form", async ({ canvas, userEvent }) => {
   await userEvent.click(canvas.getByRole("button", { name: "Rename" }))
   const input = await screen.findByRole("textbox", { name: "Name" })
@@ -74,7 +87,12 @@ export const Long = example("dialog", "long", async ({ canvas, userEvent }) => {
 export const Playground = playground(
   "dialog",
   ["DialogContent"],
-  { showCloseButton: true, closeLabel: "Close" },
+  {
+    variant: "card" as DialogLook["variant"],
+    tone: "violet" as DialogLook["tone"],
+    showCloseButton: true,
+    closeLabel: "Close",
+  },
   (args) => (
     <Dialog>
       <DialogTrigger render={<Button />}>Open</DialogTrigger>
