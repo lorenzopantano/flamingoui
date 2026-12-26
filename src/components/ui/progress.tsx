@@ -41,7 +41,7 @@ function Progress({
 }: ProgressPrimitive.Root.Props & {
   /** `default` is the colour of the text. */
   tone?: VariantProps<typeof progressVariants>["tone"]
-  /** A point to compare with, such as the average. The same unit as `value`. */
+  /** A second point on the bar, for any use. The same unit as `value`. */
   mark?: number
 }) {
   return (

@@ -2411,7 +2411,7 @@
           "name": "mark",
           "type": "number",
           "required": false,
-          "description": "A point to compare with, such as the average. The same unit as `value`.",
+          "description": "A second point on the bar, for any use. The same unit as `value`.",
           "from": "own"
         },
         {

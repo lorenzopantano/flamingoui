@@ -18,7 +18,7 @@ export const progress: PartDocs = {
     {
       name: "stats",
       title: "Several values",
-      note: "`max` sets the full length and `format` how the number is written. `mark` is a point to compare with, such as the average.",
+      note: "`max` sets the full length and `format` how the number is written. `mark` puts a line at a second point, for anything you like.",
     },
     {
       name: "tones",
@@ -42,7 +42,7 @@ export const progress: PartDocs = {
     { on: "progress", name: "data-complete", meaning: "Present when full" },
   ],
   behaviours: [
-    "Screen readers skip the mark. Say in text near the bar what it stands for.",
+    "Screen readers skip the mark. If people need it, say it in text too, for example with `getAriaValueText`.",
     "Give it a name: a `ProgressLabel` or an `aria-label`.",
     "For people who asked for less movement, the unknown bar shows slanted stripes that stand still.",
   ],
