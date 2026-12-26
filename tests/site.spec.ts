@@ -127,6 +127,43 @@ test("a real pointer can hold the hold button", async ({ page }) => {
   await page.mouse.up()
 })
 
+for (const theme of ["dark", "light"] as const)
+  test(`open dialogs are accessible and fit a phone in ${theme}`, async ({
+    page,
+  }) => {
+    await choose(page, theme)
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.setViewportSize({ width: 375, height: 560 })
+    for (const [part, name] of [
+      ["dialog", "Show the route"],
+      ["dialog", "Show the lighthouse"],
+      ["dialog", "Green"],
+      ["dialog", "Rename"],
+      ["dialog", "Read the rules"],
+      ["alert-dialog", "Stop the route"],
+      ["alert-dialog", "Skip the stop"],
+      ["alert-dialog", "Delete all trips"],
+      ["alert-dialog", "Sign out"],
+    ]) {
+      await page.goto(partPath(part), { waitUntil: "networkidle" })
+      await page.getByRole("button", { name, exact: true }).focus()
+      await page.keyboard.press("Enter")
+      const dialog = page.getByRole(
+        part === "dialog" ? "dialog" : "alertdialog"
+      )
+      await expect(dialog).toBeVisible()
+      await expect(dialog.locator(":focus")).toBeVisible()
+      expect((await page.evaluate(readFocus))?.visible).toBe(true)
+      const { violations } = await new AxeBuilder({ page }).analyze()
+      expect(violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([])
+      const box = (await dialog.boundingBox())!
+      expect(box.x).toBeGreaterThanOrEqual(0)
+      expect(box.x + box.width).toBeLessThanOrEqual(375)
+      expect(box.y).toBeGreaterThanOrEqual(0)
+      expect(box.y + box.height).toBeLessThanOrEqual(560)
+    }
+  })
+
 test("search opens with the keyboard and goes to a page", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" })
   await page.keyboard.press("ControlOrMeta+k")

@@ -29,7 +29,6 @@
   --color-aqua-ink: var(--aqua-ink);
   --color-alarm: var(--alarm);
   --color-alarm-foreground: var(--alarm-foreground);
-  --color-alarm-line: var(--alarm-line);
   --color-title: var(--title);
   --color-pink: var(--pink);
   --color-violet: var(--violet);
@@ -147,7 +146,6 @@
   --aqua-ink: #08695c;
   --alarm: #bf444e;
   --alarm-foreground: #ffffff;
-  --alarm-line: #e58a90;
   --switch-on: #ffb9d0;
   --switch-off: #b4b3bf;
   --switch-line: #20212c;
@@ -226,7 +224,6 @@
   --aqua-ink: #27f6da;
   --alarm: #bf444e;
   --alarm-foreground: #ffffff;
-  --alarm-line: #e58a90;
   --switch-on: #ffb9d0;
   --switch-off: #7b7886;
   --switch-line: #1c1024;

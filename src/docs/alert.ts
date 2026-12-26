@@ -18,6 +18,11 @@ export const alert: PartDocs = {
       title: "Variants",
       note: "`destructive` is for warnings, `notice` for calm news. Say in words what it is about: colour alone is not enough.",
     },
+    {
+      name: "border",
+      title: "Border",
+      note: "Black or white, whichever suits the variant, and a little see-through. `border={false}` takes it away.",
+    },
     { name: "action", title: "With a button" },
   ],
   keyboard: [],

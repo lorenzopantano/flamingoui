@@ -4,6 +4,8 @@ Newest first. Add a line when the user decides something that is not obvious fro
 
 ## 2026-12-26
 
+- The border of an alert is black or white, whichever suits the variant, and never at full strength. The red one is black. It can be turned off with `border={false}`
+- The map screen, turn panel, installable menus and map colours come in a second release, after going public
 - The home page and the documentation have the same background: the purple and pink gradient of the menus, with a flamingo and palms drawn for this project. The palms are simple shapes in shades of the background, so text stays readable. The user chose this over a sunset gradient on the home page, and it is the starting point for the rest of the website
 - The colours of that sunset stay in the palette, as `sunset-blue`, `sunset-violet`, `sunset-pink`, `sunset-coral` and `sunset-amber`
 
