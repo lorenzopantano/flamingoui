@@ -23,6 +23,8 @@
   "include": [
     "vite.config.ts",
     "react-router.config.ts",
-    "scripts/preview.config.ts"
+    "scripts/preview.config.ts",
+    ".storybook/main.ts",
+    ".storybook/vite.config.ts"
   ]
 }

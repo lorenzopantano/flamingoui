@@ -3,7 +3,7 @@
 // of the components into src/docs/props.json. Run with `pnpm registry`.
 //
 // With --check nothing is written. It fails when a file is out of date, or when
-// an item has no documentation or no examples. Part of `pnpm check`.
+// an item has no documentation, no examples or no stories. Part of `pnpm check`.
 import { readdirSync, readFileSync, writeFileSync } from "node:fs"
 
 import { docs } from "../src/docs/index.ts"
@@ -131,6 +131,20 @@ for (const name of parts) {
     problems.push(`src/examples/${name}/${example}.tsx does not exist`)
   for (const example of files.filter((e) => !listed.includes(e)))
     problems.push(`src/examples/${name}/${example}.tsx is not in src/docs/`)
+  const path = `src/stories/${name}.stories.tsx`
+  const stories = list("src/stories").includes(`${name}.stories.tsx`)
+    ? read(path)
+    : ""
+  const shown = [...stories.matchAll(/\bexample\(\s*"([^"]+)",\s*"([^"]+)"/g)]
+  if (
+    shown.map((m) => `${m[1]}/${m[2]}`).join() !==
+    listed.map((e) => `${name}/${e}`).join()
+  )
+    problems.push(
+      `${path} does not have every example, in the order of src/docs/`
+    )
+  if (!stories.includes(`title: "${docs[name].title}"`))
+    problems.push(`${path} does not have the title of src/docs/`)
 }
 for (const name of Object.keys(docs).filter((d) => !parts.includes(d)))
   problems.push(`${name} is in src/docs/ but not in scripts/sync.mjs`)
