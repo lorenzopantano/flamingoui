@@ -26,6 +26,16 @@ export const menu: { title: string; pages: Page[] }[] = [
   { title: "More", pages: guides.slice(3) },
 ]
 
+const ordered = menu.flatMap((group) =>
+  group.pages.map((page) => ({ ...page, group: group.title }))
+)
+
+/** Where a page is in the list, and the pages before and after it. */
+export function placeOf(path: string) {
+  const i = ordered.findIndex((page) => page.path === path.replace(/\/$/, ""))
+  return { here: ordered[i], previous: ordered[i - 1], next: ordered[i + 1] }
+}
+
 const pages = [...guides, ...parts].map((page) => page.path)
 export const markdownPaths = pages.map((path) => `${path}.md`)
 export const allPaths = ["/", ...pages, ...markdownPaths, "/llms.txt"]

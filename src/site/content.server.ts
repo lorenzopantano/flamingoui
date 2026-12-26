@@ -207,11 +207,15 @@ export function partMarkdown(part: string) {
       ]),
       "## Behaviour",
       list(doc.behaviours),
-      "## Keyboard",
-      table(
-        ["Key", "What it does"],
-        doc.keyboard.map((k) => [k.keys.join(" "), k.does])
-      ),
+      ...(doc.keyboard.length > 0
+        ? [
+            "## Keyboard",
+            table(
+              ["Key", "What it does"],
+              doc.keyboard.map((k) => [k.keys.join(" "), k.does])
+            ),
+          ]
+        : []),
       "## Props",
       ...propsOf(part).flatMap(({ name, props }) => [
         `### ${name}`,

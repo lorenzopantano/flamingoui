@@ -14,7 +14,7 @@ export function Code({ html, label }: { html: string; label: string }) {
         className="code max-h-96 overflow-auto"
         dangerouslySetInnerHTML={{ __html: html }}
       />
-      <div className="absolute top-1.5 right-1.5 bg-card">
+      <div className="absolute top-0 right-0 bg-card p-1.5">
         <CopyButton text={() => box.current?.textContent ?? ""} />
       </div>
     </div>

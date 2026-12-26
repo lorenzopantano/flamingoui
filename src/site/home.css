@@ -1,0 +1,252 @@
+/* The home page: the name across the window, then a wall of colour. */
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-top: 7rem;
+}
+/* The flamingo stands behind the name, the palms further back. */
+.hero-art {
+  --size: 82vw;
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+.hero-art > * {
+  position: absolute;
+  bottom: 0;
+  width: auto;
+  max-width: none;
+  height: var(--size);
+}
+.hero-art > span {
+  aspect-ratio: 661 / 1222;
+  background-color: var(--palm);
+  mask: url("./art/palm.svg") bottom / contain no-repeat;
+}
+.hero-art > :is(.palm-1, .palm-3) {
+  aspect-ratio: 601 / 1202;
+  mask-image: url("./art/palm-far.svg");
+}
+.hero-art > .flamingo {
+  left: 28vw;
+}
+.hero-art > .palm-1 {
+  left: -14vw;
+  height: calc(var(--size) * 0.72);
+}
+.hero-art > .palm-2 {
+  right: -16vw;
+  height: calc(var(--size) * 0.98);
+}
+.hero-art > .palm-3 {
+  display: none;
+}
+/* The line height puts the bottom of the letters exactly on the wall. */
+.hero-name {
+  position: relative;
+  z-index: 1;
+  margin-top: 68vw;
+  font-size: 25vw;
+  line-height: 0.8;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.hero-name > span {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  transform: skewX(-6deg);
+}
+
+@media (width >= 40rem) {
+  .hero-art {
+    --size: 57vw;
+  }
+  .hero-name {
+    margin-top: 42vw;
+  }
+}
+@media (width >= 64rem) {
+  .hero {
+    min-height: 47vw;
+  }
+  .hero-art {
+    --size: 42vw;
+  }
+  .hero-name {
+    margin-top: auto;
+    padding-top: 2rem;
+  }
+  .hero-art > .flamingo {
+    left: 64vw;
+  }
+  .hero-art > .palm-1 {
+    left: 52vw;
+    height: 29vw;
+  }
+  .hero-art > .palm-2 {
+    right: -6vw;
+    height: 46vw;
+  }
+  .hero-art > .palm-3 {
+    display: block;
+    right: 12vw;
+    height: 35vw;
+  }
+}
+
+/* Blocks side by side, cut at the angle of our tabs. */
+.wall {
+  --cut: 6vw;
+}
+.tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  min-width: 0;
+  padding: calc(var(--cut) + 1.75rem) 1rem calc(var(--cut) + 2.5rem);
+  margin-top: calc(var(--cut) * -1);
+  clip-path: polygon(
+    0 var(--cut),
+    100% 0,
+    100% calc(100% - var(--cut)),
+    0 100%
+  );
+}
+@media (width < 80rem) {
+  .wall-row:first-child > .tile:first-child {
+    margin-top: 0;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), 0 100%);
+  }
+}
+/* Hides the hairline that rounding leaves above a row. */
+.wall,
+.wall-row + .wall-row {
+  margin-top: -1px;
+}
+.tile-part {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.tile-switch {
+  zoom: 3.6;
+}
+.pile {
+  width: 100%;
+  max-width: 24rem;
+}
+.pile > * {
+  background-color: var(--sunset-ink);
+  box-shadow: 0 1.25rem 2rem rgb(31 6 43 / 0.35);
+  transition: transform 300ms ease-out;
+}
+.pile > :first-child {
+  transform: rotate(-6deg);
+}
+.pile > :last-child {
+  margin-top: -1.5rem;
+  transform: rotate(4deg);
+}
+.pile:hover > :first-child {
+  transform: rotate(-9deg) translateY(-1rem);
+}
+.pile:hover > :last-child {
+  transform: rotate(6deg) translateY(0.5rem);
+}
+
+@media (width >= 40rem) {
+  .tile {
+    padding-inline: 2rem;
+  }
+}
+@media (width >= 80rem) {
+  .wall {
+    --cut: 5rem;
+  }
+  .wall-row {
+    display: flex;
+    min-height: 33rem;
+  }
+  .tile {
+    flex-basis: 0;
+    flex-grow: var(--grow, 1);
+    margin: 0;
+    padding: 2.75rem calc(var(--cut) + 1.5rem) 3.5rem;
+    clip-path: polygon(
+      var(--cut) 0,
+      100% 0,
+      calc(100% - var(--cut)) 100%,
+      0 100%
+    );
+  }
+  .tile + .tile {
+    margin-left: calc(var(--cut) * -1);
+  }
+  .wall-row > .tile:first-child {
+    padding-left: 2rem;
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
+  }
+  .tile:last-child {
+    padding-right: 2rem;
+    clip-path: polygon(var(--cut) 0, 100% 0, 100% 100%, 0 100%);
+  }
+  .tile-switch {
+    zoom: 5;
+  }
+}
+@media (width >= 90rem) {
+  .wall-row {
+    min-height: 36rem;
+  }
+  .tile-part {
+    zoom: var(--zoom, 1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-name > span {
+    animation: name-up 900ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  .flamingo {
+    animation: rise 900ms 150ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+  /* Everything else moves with the scrolling, never by itself. */
+  @supports (animation-timeline: view()) {
+    @media (width >= 80rem) {
+      .wall-row + .wall-row > .tile {
+        animation: tile-in ease-out backwards;
+        animation-timeline: view();
+        animation-range: entry 0% entry 70%;
+      }
+      .wall-row + .wall-row > .tile:last-child {
+        --from: 30vw;
+      }
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pile > * {
+    transition: none;
+  }
+}
+@keyframes name-up {
+  from {
+    transform: translateX(-100vw) skewX(-40deg);
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+@keyframes tile-in {
+  from {
+    transform: translateX(var(--from, -30vw));
+  }
+}

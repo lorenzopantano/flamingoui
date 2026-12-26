@@ -39,10 +39,10 @@ const HEADINGS = [
 
 function Section({ id, children }: { id: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className="flex flex-col gap-5">
+    <section aria-labelledby={id} className="flex flex-col gap-6">
       <h2
         id={id}
-        className="scroll-mt-24 font-heading text-3xl font-bold uppercase"
+        className="scroll-mt-24 font-heading text-4xl leading-none font-medium text-title uppercase"
       >
         {HEADINGS.find((heading) => heading.id === id)!.title}
       </h2>
@@ -58,7 +58,11 @@ function Example(props: { part: string; name: string; html: string }) {
         <TabsTrigger value="preview">Preview</TabsTrigger>
         <TabsTrigger value="code">Code</TabsTrigger>
       </TabsList>
-      <TabsContent value="preview" keepMounted className="border p-4 sm:p-8">
+      <TabsContent
+        value="preview"
+        keepMounted
+        className="stage grid min-h-52 grid-cols-[minmax(0,1fr)] items-center p-5 sm:p-10"
+      >
         {renderExample(props.part, props.name)}
       </TabsContent>
       <TabsContent value="code" keepMounted>
@@ -99,7 +103,7 @@ function Table(props: {
               <th
                 key={title}
                 scope="col"
-                className="py-2 pr-4 font-heading text-base font-bold uppercase"
+                className="py-2 pr-4 font-heading text-base font-medium uppercase"
               >
                 {title}
               </th>
@@ -157,6 +161,8 @@ export default function Part() {
   const data = useLoaderData<typeof loader>()
   const doc = docs[data.part]
   const [main, ...others] = doc.examples
+  const withProps = data.components.filter((c) => c.props.length > 0)
+  const plain = data.components.filter((c) => c.props.length === 0)
 
   return (
     // The key puts tabs and examples back to the start on every page.
@@ -196,7 +202,7 @@ export default function Part() {
 
       <Section id="usage">
         <List items={doc.use} />
-        <h3 className="mt-2 font-heading text-xl font-bold uppercase">
+        <h3 className="mt-2 font-heading text-2xl leading-tight font-medium uppercase">
           When not to
         </h3>
         <List items={doc.avoid} />
@@ -207,7 +213,7 @@ export default function Part() {
           <div key={example.name} className="mb-6 flex flex-col gap-3">
             <h3
               id={example.name}
-              className="scroll-mt-24 font-heading text-xl font-bold uppercase"
+              className="scroll-mt-24 font-heading text-2xl leading-tight font-medium uppercase"
             >
               {example.title}
             </h3>
@@ -226,33 +232,37 @@ export default function Part() {
       </Section>
 
       <Section id="behaviour">
-        <Table
-          label="Keyboard"
-          head={["Key", "What it does"]}
-          rows={doc.keyboard.map(({ keys, does }) => [
-            <span className="flex gap-1.5">
-              {keys.map((key) => (
-                <kbd
-                  key={key}
-                  className="border border-film-edge bg-film px-2 py-0.5 font-sans"
-                >
-                  {key}
-                </kbd>
-              ))}
-            </span>,
-            <Text>{does}</Text>,
-          ])}
-        />
+        {doc.keyboard.length > 0 && (
+          <Table
+            label="Keyboard"
+            head={["Key", "What it does"]}
+            rows={doc.keyboard.map(({ keys, does }) => [
+              <span className="flex gap-1.5">
+                {keys.map((key) => (
+                  <kbd
+                    key={key}
+                    className="border border-film-edge bg-film px-2 py-0.5 font-sans"
+                  >
+                    {key}
+                  </kbd>
+                ))}
+              </span>,
+              <Text>{does}</Text>,
+            ])}
+          />
+        )}
         <List items={doc.behaviours} />
       </Section>
 
       <Section id="props">
-        {data.components.map(({ name, description, props }) => {
+        {withProps.map(({ name, description, props }) => {
           const own = props.filter((prop) => prop.from === "own")
           const others = props.filter((prop) => prop.from !== "own")
           return (
             <div key={name} className="mb-4 flex flex-col gap-3">
-              <h3 className="font-heading text-xl font-bold">{name}</h3>
+              <h3>
+                <code className="text-lg font-bold">{name}</code>
+              </h3>
               {description && (
                 <p className="max-w-[65ch]">
                   <Text>{description}</Text>
@@ -272,14 +282,27 @@ export default function Part() {
                   />
                 </details>
               )}
-              {props.length === 0 && (
-                <p>
-                  <Text>Takes the props of a `div`.</Text>
-                </p>
-              )}
             </div>
           )
         })}
+        {plain.length > 0 && (
+          <div className="flex flex-col gap-3">
+            <h3 className="font-heading text-2xl leading-tight font-medium uppercase">
+              Without props of their own
+            </h3>
+            <p className="max-w-[65ch]">
+              These take the props of the HTML element they draw.
+            </p>
+            <Table
+              label="Components without props of their own"
+              head={["Component", "What it is"]}
+              rows={plain.map(({ name, description }) => [
+                <code className="font-bold whitespace-nowrap">{name}</code>,
+                <Text>{description}</Text>,
+              ])}
+            />
+          </div>
+        )}
       </Section>
 
       <Section id="styling">

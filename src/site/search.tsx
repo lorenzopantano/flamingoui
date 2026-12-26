@@ -4,6 +4,7 @@ import { useNavigate } from "react-router"
 
 import { docs } from "@/docs"
 import { guides, partPath } from "@/site/pages"
+import { hereRow } from "@/site/title-line"
 import { cn } from "@/lib/utils"
 
 type Entry = { title: string; group: string; to: string; words: string }
@@ -81,7 +82,10 @@ function SearchBox({ close }: { close: () => void }) {
         aria-expanded={results.length > 0}
         aria-controls={`${id}-list`}
         aria-activedescendant={results[index] ? `${id}-${index}` : undefined}
-        placeholder="Search"
+        name="search"
+        autoComplete="off"
+        spellCheck={false}
+        placeholder="Search pages and parts…"
         value={query}
         className="h-14 shrink-0 border-b bg-transparent px-4 text-lg placeholder:text-muted-foreground focus-visible:outline-3 focus-visible:outline-foreground"
         onChange={(event) => {
@@ -107,7 +111,7 @@ function SearchBox({ close }: { close: () => void }) {
         id={`${id}-list`}
         role="listbox"
         aria-label="Results"
-        className="overflow-y-auto"
+        className="overflow-y-auto overscroll-contain"
       >
         {results.map((entry, i) => (
           <li
@@ -116,8 +120,8 @@ function SearchBox({ close }: { close: () => void }) {
             role="option"
             aria-selected={i === index}
             className={cn(
-              "flex cursor-pointer items-baseline justify-between gap-4 px-4 py-3",
-              i === index && "bg-selected text-selected-foreground"
+              "flex min-h-12 cursor-pointer items-center justify-between gap-4 bg-[linear-gradient(90deg,var(--film-edge),transparent)] bg-size-[100%_1px] bg-bottom bg-no-repeat px-4 py-3",
+              i === index && cn(hereRow, "bg-size-[100%_100%]")
             )}
             onPointerMove={() => setIndex(i)}
             onClick={() => go(entry)}

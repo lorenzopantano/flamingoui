@@ -2,7 +2,25 @@
 
 Newest first. Add a line when the user decides something that is not obvious from the code.
 
+## 2026-12-26
+
+- The home page and the documentation have the same background: the purple and pink gradient of the menus, with a flamingo and palms drawn for this project. The palms are simple shapes in shades of the background, so text stays readable. The user chose this over a sunset gradient on the home page, and it is the starting point for the rest of the website
+- The colours of that sunset stay in the palette, as `sunset-blue`, `sunset-violet`, `sunset-pink`, `sunset-coral` and `sunset-amber`
+
+## 2026-12-25
+
+- The home page shows the components straight away, like shadcn, Radix and other libraries do: the name across the window behind a see-through header, then a wall of slanted blocks of colour with every component working in it. The user did not like a slogan per component; the blocks only carry the name of the component
+- After the name and the flamingo have moved in, things on the home page only move while the reader scrolls, and not at all with reduced motion
+- Text on the documentation pages sits on a dark panel
+- The name is written FlamingoUI. The first screen does not use the word "game"
+- The website opens in dark, the main version, whatever the system prefers. The choice of light is remembered
+
 ## 2026-12-24
+
+- Main colours are pink, violet, yellow, green, blue and light blue. The line on top of a card is the main colour, and its icon tile has exactly the same colour
+- Titles, tabs and buttons use Barlow Condensed 500, text uses Outfit 400. Other fonts were compared and not chosen
+- Dark is the main version of the design. Light is our own
+- Colours for map styles (Google Maps, OpenStreetMap) get their own section later, separate from these
 - Light blue is part of the colours, as `aqua`. It comes from maps, and replaces the mint of the first theme
 - A button with an icon can also be one flat colour, without a block: `fill="plain"`
 - The documentation website (#15) comes before Storybook (#20) and the tests (#13)
