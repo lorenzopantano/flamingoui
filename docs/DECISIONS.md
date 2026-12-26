@@ -4,6 +4,8 @@ Newest first. Add a line when the user decides something that is not obvious fro
 
 ## 2026-12-26
 
+- The tooltip is small, with the panel of a card
+- The objective is a component of its own: a line such as "Go to the port", with the goal in the colour of its kind of task. The user asked for it (#33), without a line below the goal, and with the dark background off by default and slightly bolder text (Outfit 500)
 - The border of an alert is black or white, whichever suits the variant, and never at full strength. The red one is black. It can be turned off with `border={false}`
 - The map screen, turn panel, installable menus and map colours come in a second release, after going public
 - The home page and the documentation have the same background: the purple and pink gradient of the menus, with a flamingo and palms drawn for this project. The palms are simple shapes in shades of the background, so text stays readable. The user chose this over a sunset gradient on the home page, and it is the starting point for the rest of the website

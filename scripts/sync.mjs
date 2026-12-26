@@ -126,6 +126,16 @@ const registry = {
         "@keyframes dot-pulse": { from: { transform: "scale(0.6)" } },
       },
     },
+    {
+      ...ui("objective", ["class-variance-authority"]),
+      css: {
+        ...base,
+        "@keyframes objective-in": {
+          from: { opacity: "0" },
+          "30%": { opacity: "1", filter: "drop-shadow(0 0 6px currentColor)" },
+        },
+      },
+    },
   ],
 }
 
