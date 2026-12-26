@@ -43,6 +43,7 @@ The names of shadcn are kept. These are added:
 | `bright`, `bright-foreground`, `bright-hover`, `bright-line`                  | The white `accent` button                                                               |
 | `aqua`, `aqua-foreground`, `aqua-hover`                                       | Light blue, for where you are going: routes, the ring around a chosen pin, calm notices |
 | `aqua-ink`                                                                    | The same colour for text and thin lines. Darker in light mode, to stay readable         |
+| `tip`, `tip-fade`, `tip-foreground`                                           | The tooltip                                                                             |
 | `alarm`, `alarm-foreground`                                                   | The red banner                                                                          |
 | `pink`, `violet`, `yellow`, `green`, `blue`                                   | The main colours, one for each kind of thing: the line and icon of a card, the dot      |
 | `sunset-blue`, `sunset-violet`, `sunset-pink`, `sunset-coral`, `sunset-amber` | A sunset from top to bottom, for gradients and large blocks of colour                   |
