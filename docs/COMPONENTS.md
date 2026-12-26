@@ -20,17 +20,10 @@
 - [ ] Text contrast is at least 4.5
 - [ ] Calm with reduced motion
 - [ ] Texts inside the component can be changed with props, for translation
-- [ ] Installs and builds in a fresh shadcn project (below)
+- [ ] Installs and builds in a fresh shadcn project: `pnpm test:install`
 
 ## Testing an install
-Create a project outside this folder, then install the built files by path:
-
-```sh
-pnpm dlx shadcn@latest init --name app --preset nova --base base --template vite
-cd app
-pnpm dlx shadcn@latest add <repo>/public/r/theme.json <repo>/public/r/button.json --overwrite --yes
-pnpm build
-```
+`pnpm test:install` creates a shadcn project outside this folder, installs the theme and every component from `public/r/`, adds all examples and builds it. It also runs on every pull request.
 
 ## Mistakes already made
 - **Never put `outline-none` on something that has `focus-visible:outline-3`.** In Tailwind 4 it switches the outline off for good. This once hid the focus on every component.

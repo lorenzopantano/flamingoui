@@ -3,6 +3,7 @@
   "private": true,
   "version": "0.0.1",
   "type": "module",
+  "packageManager": "pnpm@10.33.0",
   "scripts": {
     "dev": "react-router dev",
     "build": "tsc -b && react-router build",
@@ -17,7 +18,8 @@
     "build-storybook": "storybook build -o dist-storybook",
     "test": "pnpm test:stories && pnpm test:site",
     "test:stories": "vitest run",
-    "test:site": "playwright test"
+    "test:site": "playwright test",
+    "test:install": "shadcn build && node scripts/test-install.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
