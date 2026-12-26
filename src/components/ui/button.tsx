@@ -36,7 +36,7 @@ const buttonVariants = cva(
       fill: {
         icon: "bg-box text-box-foreground before:absolute before:inset-0 before:-z-10 before:translate-x-[calc(100%-var(--button-block))] before:bg-(--button-key) before:transition-transform before:duration-200 before:ease-out hover:text-(--button-on-key) hover:before:translate-x-0 motion-reduce:before:transition-none",
         full: "bg-(--button-key) text-(--button-on-key) hover:bg-(--button-hover)",
-        none: "bg-film text-foreground hover:bg-film-edge",
+        none: "bg-film text-foreground hover:bg-film-hover hover:text-title aria-expanded:bg-film-hover aria-expanded:text-title",
         disc: "bg-transparent px-2 text-foreground",
       },
       shape: {
@@ -66,7 +66,7 @@ const buttonVariants = cva(
         variant: "secondary",
         fill: undefined,
         class:
-          "bg-film text-foreground hover:bg-film-edge aria-expanded:bg-film-edge",
+          "bg-film text-foreground hover:bg-film-hover hover:text-title aria-expanded:bg-film-hover aria-expanded:text-title",
       },
       {
         variant: "outline",

@@ -38,7 +38,7 @@ The names of shadcn are kept. These are added:
 | ----------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `primary-hover`, `destructive-hover`                                          | Buttons under the pointer                                                               |
 | `selected`, `selected-foreground`, `selected-fade`                            | The active tab and the selected row, which fades to the right                           |
-| `film`, `film-edge`                                                           | See-through surfaces and thin lines                                                     |
+| `film`, `film-edge`, `film-hover`                                             | See-through surfaces and thin lines                                                     |
 | `box`, `box-foreground`                                                       | The dark part of a button with an icon block                                            |
 | `bright`, `bright-foreground`, `bright-hover`, `bright-line`                  | The white `accent` button                                                               |
 | `aqua`, `aqua-foreground`, `aqua-hover`                                       | Light blue, for where you are going: routes, the ring around a chosen pin, calm notices |
