@@ -2,7 +2,7 @@ import type { PartDocs } from "./types.ts"
 
 export const tooltip: PartDocs = {
   title: "Tooltip",
-  summary: "A dark strip with a few words about a control.",
+  summary: "A small strip with a few words about a control.",
   use: [
     "For the name of a button with only an icon.",
     "For a shortcut, or a few words people can do without.",
@@ -24,12 +24,22 @@ export const tooltip: PartDocs = {
       title: "With a shortcut",
       note: "A `kbd` inside looks like a key.",
     },
+    {
+      name: "sizes",
+      title: "Sizes",
+      note: "Small is the default. `lg` is for a screen seen from further away.",
+    },
   ],
   keyboard: [
     { keys: ["Tab"], does: "Shows it when its control gets the focus" },
     { keys: ["Escape"], does: "Hides it" },
   ],
   attributes: [
+    {
+      on: "tooltip-content",
+      name: "data-size",
+      meaning: "`default` or `lg`",
+    },
     { on: "tooltip-content", name: "data-open", meaning: "Present when open" },
     {
       on: "tooltip-content",

@@ -28,7 +28,6 @@ All in `src/index.css`, for light and dark. shadcn's own names are kept. Added:
 | `ink` | Icons on a main colour |
 | `positive`, `negative` | Values: a gain or a risk |
 | `panel`, `panel-fade`, `panel-line` | The card: its surface, how see-through it gets at the right, and the outline of its coloured line |
-| `tip`, `tip-fade`, `tip-foreground` | The tooltip, from left to right, and its text. The same in light and dark |
 | `title` | Titles in a card, a little stronger than text |
 | `switch-on`, `switch-off`, `switch-line` | Pale pink or grey track, and the dark outline of the switch |
 | `menu-from`, `menu-middle`, `menu-to`, `menu-shade` | Background of menu screens and its palms |
@@ -70,7 +69,7 @@ With an `icon`, `fill` decides the shape:
 - **Input**: a see-through film with a line below it. It turns solid while you are in it, like a setting row, with the same fade to the right. A wrong value has a red line (`negative`) all around
 - **Field**: the label above the control, help and error below it in smaller text. The title of a group is in capitals with a thin pink line, like the description panel
 - **Dialog** and **alert dialog**: a window on the two darker colours of a menu screen, with a hairline around it, over a darkened page. Title in capitals with a thin pink line, actions at the bottom right. Something that cannot be undone gets a `HoldButton`. `variant="card"` has the panel of a card instead, and `tone` gives it the coloured line on top and an icon tile in the same colour
-- **Tooltip**: a dark strip, lighter to the right, with light text, in dark and light. No arrow
+- **Tooltip**: a small strip with the see-through panel of a card and a hairline around it. No arrow
 - **Alert**: flat, capitals. The border is black or white, whichever suits the variant, a little see-through, and can be left out. Red has a black one. Red for a warning, light blue (`aqua`) for calm news
 - **Card**: a dark panel, a little see-through towards the right, with a line on top and an icon tile in exactly the same colour. The line has a thin dark outline, so it shows on any background. Optional strip above the title, facts with thin lines in between, and small capitals at the bottom
 - **Dot**: round, with a dark outline, in three sizes

@@ -30,9 +30,6 @@
   --color-aqua-ink: var(--aqua-ink);
   --color-alarm: var(--alarm);
   --color-alarm-foreground: var(--alarm-foreground);
-  --color-tip: var(--tip);
-  --color-tip-fade: var(--tip-fade);
-  --color-tip-foreground: var(--tip-foreground);
   --color-title: var(--title);
   --color-pink: var(--pink);
   --color-violet: var(--violet);
@@ -157,9 +154,6 @@
   --menu-from: #f1eaf3;
   --menu-to: #f2bfd6;
   --menu-shade: #dfa9c9;
-  --tip: #16171f;
-  --tip-fade: #4a4c5e;
-  --tip-foreground: #ffffff;
   --title: #20212c;
   --pink: #fe74a6;
   --violet: #c4a0f2;
@@ -239,9 +233,6 @@
   --menu-from: #422b4e;
   --menu-to: #915186;
   --menu-shade: #392245;
-  --tip: #16171f;
-  --tip-fade: #4a4c5e;
-  --tip-foreground: #ffffff;
   --title: #ffffff;
   --pink: #fe74a6;
   --violet: #c4a0f2;

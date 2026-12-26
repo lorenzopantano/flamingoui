@@ -42,12 +42,15 @@ export const Shortcut = example(
   }
 )
 
+export const Sizes = example("tooltip", "sizes")
+
 export const Playground = playground(
   "tooltip",
   ["TooltipContent"],
   {
     side: "top" as "top" | "right" | "bottom" | "left",
-    sideOffset: 8,
+    sideOffset: 6,
+    size: "default" as "default" | "lg",
     children: "Opens the map",
   },
   (args) => (

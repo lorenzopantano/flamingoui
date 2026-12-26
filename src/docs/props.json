@@ -1905,6 +1905,14 @@
       "description": "The strip with the text. A `kbd` inside looks like a key.",
       "props": [
         {
+          "name": "size",
+          "type": "\"default\" | \"lg\"",
+          "default": "default",
+          "required": false,
+          "description": "The default is small. `lg` has the size of normal text.",
+          "from": "own"
+        },
+        {
           "name": "align",
           "type": "Align",
           "default": "center",
@@ -1945,7 +1953,7 @@
         {
           "name": "sideOffset",
           "type": "number | OffsetFunction",
-          "default": "8",
+          "default": "6",
           "required": false,
           "description": "Distance between the anchor and the popup in pixels. Also accepts a function that returns the distance to read the dimensions of the anchor and positioner elements, along with its side and alignment. The function takes a `data` object parameter with the following properties: - `data.anchor`: the dimensions of the anchor element with properties `width` and `height`. - `data.positioner`: the dimensions of the positioner element with properties `width` and `height`. - `data.side`: which side of the anchor element the positioner is aligned against. - `data.align`: how the positioner is aligned relative to the specified side. @example ```jsx <Positioner sideOffset={({ side, align, anchor, positioner }) => { return side === 'top' || side === 'bottom' ? anchor.height : anchor.width; }} /> ```",
           "from": "base-ui"
