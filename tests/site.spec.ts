@@ -1,0 +1,140 @@
+import AxeBuilder from "@axe-core/playwright"
+import { expect, test, type Locator, type Page } from "@playwright/test"
+
+import { allPaths, partPath } from "../src/site/pages.ts"
+
+const pages = [...allPaths.filter((path) => !path.includes(".")), "/nowhere"]
+
+/** Errors in the page fail the test, once it has finished. */
+let errors: string[]
+test.beforeEach(({ page }) => {
+  errors = []
+  page.on("pageerror", (error) => errors.push(error.message))
+})
+test.afterEach(() => expect(errors).toEqual([]))
+
+const choose = (page: Page, theme: "dark" | "light") =>
+  page.addInitScript((value) => localStorage.setItem("theme", value), theme)
+
+/** The outline a person sees for the element with focus, if there is one. */
+const readFocus = () => {
+  const element = document.activeElement
+  if (!element || element === document.body) return null
+  // A row can carry the outline of the control inside it.
+  const row = element.closest("[data-slot=setting-row]")
+  const visible = [element, ...(row ? [row] : [])].some((candidate) => {
+    const { outlineStyle, outlineWidth, outlineColor } =
+      getComputedStyle(candidate)
+    return (
+      outlineStyle === "solid" &&
+      parseFloat(outlineWidth) >= 2 &&
+      !/, 0\)|\/ 0\)|transparent/.test(outlineColor)
+    )
+  })
+  const known = (window as unknown as { seen?: Set<Element> }).seen
+  const seen = known ?? new Set<Element>()
+  ;(window as unknown as { seen: Set<Element> }).seen = seen
+  const again = seen.has(element)
+  seen.add(element)
+  return { again, visible, html: element.outerHTML.slice(0, 160) }
+}
+
+for (const path of pages) {
+  test.describe(path, () => {
+    for (const theme of ["dark", "light"] as const)
+      test(`accessible in ${theme}`, async ({ page }) => {
+        await choose(page, theme)
+        await page.emulateMedia({ reducedMotion: "reduce" })
+        await page.goto(path)
+        await expect(page.locator("html")).toHaveClass(
+          theme === "dark" ? /dark/ : /^(?!.*dark)/
+        )
+        const { violations } = await new AxeBuilder({ page }).analyze()
+        expect(violations.map((v) => `${v.id}: ${v.nodes[0].html}`)).toEqual([])
+      })
+
+    test("does not scroll sideways on a phone", async ({ page }) => {
+      await page.setViewportSize({ width: 375, height: 812 })
+      await page.goto(path)
+      const extra = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth
+      )
+      expect(extra).toBeLessThanOrEqual(0)
+    })
+
+    test("every Tab stop shows a focus outline", async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" })
+      await page.goto(path, { waitUntil: "networkidle" })
+      const hidden: string[] = []
+      let stops = 0
+      for (; stops < 400; stops++) {
+        await page.keyboard.press("Tab")
+        const focus = await page.evaluate(readFocus)
+        if (!focus || focus.again) break
+        if (!focus.visible) hidden.push(focus.html)
+      }
+      expect(stops).toBeGreaterThan(5)
+      expect(stops).toBeLessThan(400)
+      expect(hidden).toEqual([])
+    })
+  })
+}
+
+test("opens in dark on a light system, and remembers light", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light" })
+  await page.goto("/")
+  const html = page.locator("html")
+  await expect(html).toHaveClass(/dark/)
+  await page.getByRole("button", { name: /dark and light/ }).click()
+  await expect(html).not.toHaveClass(/dark/)
+  await page.goto("/docs")
+  await expect(html).not.toHaveClass(/dark/)
+})
+
+test("the active tab keeps its look under the pointer", async ({ page }) => {
+  await page.goto(partPath("tabs"))
+  const look = (tab: Locator) =>
+    tab.evaluate((element) => {
+      const { color, borderBottomColor } = getComputedStyle(element)
+      const shape = getComputedStyle(element, "::before").backgroundColor
+      return [color, borderBottomColor, shape].join(" ")
+    })
+  // One slanted row and one with a line under the active tab.
+  for (const [active, other] of [
+    ["Trip", "Look"],
+    ["Food", "Sights"],
+  ]) {
+    const tab = page.getByRole("tab", { name: active, exact: true }).first()
+    const quiet = page.getByRole("tab", { name: other, exact: true }).first()
+    await expect(tab).toHaveAttribute("aria-selected", "true")
+    const [activeBefore, quietBefore] = [await look(tab), await look(quiet)]
+    await tab.hover()
+    expect(await look(tab)).toBe(activeBefore)
+    // Proof that this test would see a change.
+    await quiet.hover()
+    expect(await look(quiet)).not.toBe(quietBefore)
+  }
+})
+
+test("a real pointer can hold the hold button", async ({ page }) => {
+  await page.goto(partPath("hold-button"))
+  const button = page.getByRole("button", { name: "Hold to save" }).first()
+  await button.hover()
+  await page.mouse.down()
+  await expect(page.getByText("Trip saved", { exact: true })).toBeVisible()
+  await page.mouse.up()
+})
+
+test("search opens with the keyboard and goes to a page", async ({ page }) => {
+  await page.goto("/", { waitUntil: "networkidle" })
+  await page.keyboard.press("ControlOrMeta+k")
+  await page
+    .getByRole("dialog")
+    .getByRole("textbox")
+    .or(page.getByRole("dialog").getByRole("combobox"))
+    .fill("switch")
+  await page.keyboard.press("Enter")
+  await expect(page).toHaveURL(/\/docs\/components\/switch/)
+})

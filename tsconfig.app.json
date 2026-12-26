@@ -29,6 +29,7 @@
   },
   "include": [
     "src",
+    "tests",
     ".storybook/*.tsx",
     ".storybook/manager.ts",
     "brand.json",

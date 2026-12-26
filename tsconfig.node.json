@@ -24,6 +24,8 @@
     "vite.config.ts",
     "react-router.config.ts",
     "scripts/preview.config.ts",
+    "vitest.config.ts",
+    "playwright.config.ts",
     ".storybook/main.ts",
     ".storybook/vite.config.ts"
   ]
