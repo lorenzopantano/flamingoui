@@ -7,14 +7,17 @@
     "dev": "react-router dev",
     "build": "tsc -b && react-router build",
     "lint": "eslint .",
-    "format": "prettier --write src scripts .storybook \"*.{ts,js,json}\"",
+    "format": "prettier --write src scripts tests .storybook \"*.{ts,js,json}\"",
     "typecheck": "tsc -b",
     "preview": "vite preview --config scripts/preview.config.ts",
     "sync": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/sync.mjs",
     "registry": "pnpm sync && shadcn build",
-    "check": "pnpm sync --check && tsc -b && eslint . && prettier --check src scripts .storybook \"*.{ts,js,json}\" && react-router build",
+    "check": "pnpm sync --check && tsc -b && eslint . && prettier --check src scripts tests .storybook \"*.{ts,js,json}\" && react-router build",
     "storybook": "storybook dev -p 6006 --no-version-updates",
-    "build-storybook": "storybook build -o dist-storybook"
+    "build-storybook": "storybook build -o dist-storybook",
+    "test": "pnpm test:stories && pnpm test:site",
+    "test:stories": "vitest run",
+    "test:site": "playwright test"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -34,20 +37,25 @@
     "tw-animate-css": "^1.5.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^10",
+    "@playwright/test": "^1.66.1",
     "@react-router/dev": "^7.18.8",
     "@storybook/addon-a11y": "^11.1.0",
     "@storybook/addon-docs": "^11.1.0",
+    "@storybook/addon-vitest": "^11.1.0",
     "@storybook/react-vite": "^11.1.0",
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitejs/plugin-react": "^6",
+    "@vitest/browser-playwright": "^5.1.2",
     "eslint": "^10",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.7",
     "globals": "^17",
     "marked": "^18.4.4",
+    "playwright": "^1.66.1",
     "prettier": "^3.10.3",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "react-docgen-typescript": "^2.4.0",
@@ -55,7 +63,8 @@
     "storybook": "^11.1.0",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8",
-    "vite": "^8"
+    "vite": "^8",
+    "vitest": "^5.1.2"
   },
   "license": "MIT"
 }

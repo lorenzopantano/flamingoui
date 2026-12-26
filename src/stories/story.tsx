@@ -49,12 +49,13 @@ function controlOf({ name, type }: Prop) {
   return { control: type === "boolean" || type === "number" ? type : "text" }
 }
 
-/** A story with a control for every prop of our own. */
+/** A story with a control for every prop of our own, and what to test. */
 export function playground<Args extends Record<string, unknown>>(
   part: string,
   components: string[],
   args: Args,
-  render: (args: Args) => React.ReactElement
+  render: (args: Args) => React.ReactElement,
+  play?: Story["play"]
 ) {
   const props = (allProps as Record<string, { name: string; props: Prop[] }[]>)[
     part
@@ -77,5 +78,6 @@ export function playground<Args extends Record<string, unknown>>(
     ) as ArgTypes,
     parameters: { playground: true },
     render: (args: Record<string, unknown>) => render(args as Args),
+    play,
   } satisfies Story
 }

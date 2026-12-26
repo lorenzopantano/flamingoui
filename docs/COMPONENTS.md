@@ -9,8 +9,8 @@
 6. Write the examples: `src/examples/<name>/<example>.tsx`, one small, complete example per file, with a default export. Write them the way a user would, because the file is the code people copy. Cover all states, including disabled.
 7. Write the texts in `src/docs/<name>.ts` and add them to `src/docs/index.ts`, in the same order as `scripts/sync.mjs`. Its title and summary are also used in the registry, and its first example is the main one.
    The page of the component, its Markdown version, the search and `llms.txt` follow from these files.
-8. Write `src/stories/<name>.stories.tsx`: one `example()` for each example, in the same order, and a `playground()` with controls for the props.
-9. Run `pnpm registry` and `pnpm check`. The check fails when documentation, examples or stories are missing, or when `registry.json` or `src/docs/props.json` is out of date.
+8. Write `src/stories/<name>.stories.tsx`: one `example()` for each example, in the same order, and a `playground()` with controls for the props. Give a story a test for everything the component does: keys, pointer, disabled. Accessibility is checked by itself, in dark and light.
+9. Run `pnpm registry`, `pnpm check` and `pnpm test`. The check fails when documentation, examples or stories are missing, or when `registry.json` or `src/docs/props.json` is out of date.
 10. Go through the list below.
 
 ## Done means
@@ -39,4 +39,5 @@ pnpm build
 - **Hover on something that can be active** needs `not-data-active:hover:`, or hover wins over the active look.
 - **A live region inside a button is ignored** by screen readers. Put it next to the button.
 - **Do not edit `registry.json` or `src/docs/props.json` by hand.** `pnpm registry` overwrites them.
+- **Mouse and keyboard in a story are simulated.** Hover and the focus outline need the real ones, so they are tested in `tests/`.
 - **Browser tests and file edits at the same time** give false failures, because the page reloads.
