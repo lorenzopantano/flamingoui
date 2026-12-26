@@ -145,6 +145,7 @@ const registry = {
         "@keyframes dot-pulse": { from: { transform: "scale(0.6)" } },
       },
     },
+    ui("badge", ["@base-ui/react", "class-variance-authority"]),
     {
       ...ui("objective", ["class-variance-authority"]),
       css: {
