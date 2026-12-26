@@ -22,7 +22,7 @@ All in `src/index.css`, for light and dark. shadcn's own names are kept. Added:
 | `box` | Dark box behind a button with an icon block |
 | `bright`, `bright-foreground`, `bright-hover`, `bright-line` | White `accent`. The line is only visible in light mode |
 | `aqua`, `aqua-foreground`, `aqua-hover`, `aqua-ink` | Light blue: routes, the ring of the chosen pin, calm notices. As text or a thin line always `aqua-ink` |
-| `alarm`, `alarm-foreground`, `alarm-line` | The red banner: softer than `destructive`, with a lighter hairline |
+| `alarm`, `alarm-foreground` | The red banner: softer than `destructive` |
 | `pink`, `violet`, `yellow`, `green`, `blue` | With `aqua`, the main colours: one for each kind of thing. The same in light and dark. As a surface or a line with a dark outline, never as text in light mode |
 | `sunset-blue`, `sunset-violet`, `sunset-pink`, `sunset-coral`, `sunset-amber` | A sunset from top to bottom, for gradients and large blocks of colour. The same in light and dark. Never as text |
 | `ink` | Icons on a main colour |
@@ -68,12 +68,12 @@ With an `icon`, `fill` decides the shape:
 - **Switch**: a pill. The knob is white with a dark outline and fills the height; on is a pale pink track, off is grey
 - **Input**: a see-through film with a line below it. It turns solid while you are in it, like a setting row, with the same fade to the right. A wrong value has a red line (`negative`) all around
 - **Field**: the label above the control, help and error below it in smaller text. The title of a group is in capitals with a thin pink line, like the description panel
-- **Alert**: flat, capitals, with a thin lighter line. Red for a warning, light blue (`aqua`) for calm news
+- **Dialog** and **alert dialog**: a window on the two darker colours of a menu screen, with a hairline around it, over a darkened page. Title in capitals with a thin pink line, actions at the bottom right. Something that cannot be undone gets a `HoldButton`
+- **Alert**: flat, capitals. The border is black or white, whichever suits the variant, a little see-through, and can be left out. Red has a black one. Red for a warning, light blue (`aqua`) for calm news
 - **Card**: a dark panel, a little see-through towards the right, with a line on top and an icon tile in exactly the same colour. The line has a thin dark outline, so it shows on any background. Optional strip above the title, facts with thin lines in between, and small capitals at the bottom
 - **Dot**: round, with a dark outline, in three sizes
 
 ## Still to build, how they should look
-- **Dialog**: a menu surface or dark box, square, title with a pink line, actions at the bottom right
 - **Tooltip**: dark strip with light text
 - **Turn panel**: dark box with two lines of text and a black arrow on a pink square
 - **Pins**: small rounded squares with a point; the chosen one is a pink circle with an `aqua` ring. The other pin colours are in `start/theme.json`

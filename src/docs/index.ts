@@ -1,6 +1,8 @@
+import { alertDialog } from "./alert-dialog.ts"
 import { alert } from "./alert.ts"
 import { button } from "./button.ts"
 import { card } from "./card.ts"
+import { dialog } from "./dialog.ts"
 import { dot } from "./dot.ts"
 import { field } from "./field.ts"
 import { holdButton } from "./hold-button.ts"
@@ -21,6 +23,8 @@ export const docs: Record<string, PartDocs> = {
   label,
   field,
   "setting-row": settingRow,
+  dialog,
+  "alert-dialog": alertDialog,
   card,
   alert,
   dot,

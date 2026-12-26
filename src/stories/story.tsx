@@ -9,6 +9,10 @@ import { getSource } from "@/examples/sources"
 
 type Story = StoryObj<Record<string, unknown>>
 
+/** Waits until everything has faded in or out, before looking at it. */
+export const settled = () =>
+  Promise.allSettled(document.getAnimations().map((a) => a.finished))
+
 /** An example of the website as a story, with what to test about it. */
 export function example(part: string, name: string, play?: Story["play"]) {
   const note = docs[part].examples.find((e) => e.name === name)?.note

@@ -8,12 +8,15 @@ const alertVariants = cva(
   {
     variants: {
       variant: {
-        default: "border-film-edge bg-card text-card-foreground",
-        destructive: "border-alarm-line bg-alarm text-alarm-foreground",
-        notice: "border-transparent bg-aqua text-aqua-foreground",
+        default:
+          "border-black/25 bg-card text-card-foreground dark:border-white/30",
+        destructive: "border-black/45 bg-alarm text-alarm-foreground",
+        notice: "border-black/40 bg-aqua text-aqua-foreground",
       },
+      // The border keeps its place, so both have the same size.
+      border: { true: "", false: "border-transparent dark:border-transparent" },
     },
-    defaultVariants: { variant: "default" },
+    defaultVariants: { variant: "default", border: true },
   }
 )
 
@@ -21,17 +24,20 @@ const alertVariants = cva(
 function Alert({
   className,
   variant,
+  border = true,
   ...props
 }: React.ComponentProps<"div"> & {
   /** `destructive` is red, for warnings. `notice` is light blue, for calm news. */
   variant?: VariantProps<typeof alertVariants>["variant"]
+  /** A thin see-through line, black or white to suit the variant. */
+  border?: boolean
 }) {
   return (
     <div
       role="alert"
       data-slot="alert"
       data-variant={variant ?? "default"}
-      className={cn(alertVariants({ variant }), className)}
+      className={cn(alertVariants({ variant, border }), className)}
       {...props}
     />
   )

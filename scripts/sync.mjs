@@ -106,6 +106,16 @@ const registry = {
     ui("label", []),
     ui("field", ["class-variance-authority"], ["label"]),
     ui("setting-row", ["@base-ui/react", "lucide-react"], ["switch"]),
+    ui(
+      "dialog",
+      ["@base-ui/react", "class-variance-authority", "lucide-react"],
+      ["button"]
+    ),
+    ui(
+      "alert-dialog",
+      ["@base-ui/react", "class-variance-authority"],
+      ["button"]
+    ),
     ui("card", ["class-variance-authority"]),
     ui("alert", ["class-variance-authority"]),
     {
