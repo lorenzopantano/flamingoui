@@ -2371,6 +2371,37 @@
       ]
     }
   ],
+  "badge": [
+    {
+      "name": "Badge",
+      "description": "A word or a number about the thing next to it. It cannot be pressed.",
+      "props": [
+        {
+          "name": "tone",
+          "type": "\"default\" | \"pink\" | \"violet\" | \"yellow\" | \"green\" | \"blue\" | \"aqua\" | null",
+          "default": "default",
+          "required": false,
+          "description": "One of the main colours, for `default` and `outline`.",
+          "from": "own"
+        },
+        {
+          "name": "variant",
+          "type": "\"default\" | \"secondary\" | \"destructive\" | \"outline\" | \"ghost\" | \"link\" | null",
+          "default": "default",
+          "required": false,
+          "description": "The names of shadcn. `default` is a dark box.",
+          "from": "own"
+        },
+        {
+          "name": "render",
+          "type": "ReactElement<unknown, string | JSXElementConstructor<any>> | ComponentRenderFn<HTMLProps, {}>",
+          "required": false,
+          "description": "Allows you to replace the component's HTML element with a different tag, or compose it with another component. Accepts a `ReactElement` or a function that returns the element to render.",
+          "from": "base-ui"
+        }
+      ]
+    }
+  ],
   "objective": [
     {
       "name": "Objective",

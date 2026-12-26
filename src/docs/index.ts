@@ -1,5 +1,6 @@
 import { alertDialog } from "./alert-dialog.ts"
 import { alert } from "./alert.ts"
+import { badge } from "./badge.ts"
 import { button } from "./button.ts"
 import { card } from "./card.ts"
 import { dialog } from "./dialog.ts"
@@ -33,5 +34,6 @@ export const docs: Record<string, PartDocs> = {
   card,
   alert,
   dot,
+  badge,
   objective,
 }
