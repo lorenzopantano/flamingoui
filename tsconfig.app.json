@@ -27,5 +27,11 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src", "brand.json", "registry.json"]
+  "include": [
+    "src",
+    ".storybook/*.tsx",
+    ".storybook/manager.ts",
+    "brand.json",
+    "registry.json"
+  ]
 }

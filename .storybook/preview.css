@@ -1,0 +1,16 @@
+@import "../src/index.css";
+@source "../src";
+
+/* The two places a part can be shown on: the page, or a menu screen. */
+body {
+  min-height: 100vh;
+}
+[data-surface="menu"] body {
+  background: linear-gradient(
+      to top right,
+      var(--menu-from),
+      var(--menu-middle),
+      var(--menu-to)
+    )
+    fixed;
+}
