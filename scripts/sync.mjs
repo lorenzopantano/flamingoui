@@ -147,6 +147,16 @@ const registry = {
     },
     ui("badge", ["@base-ui/react", "class-variance-authority"]),
     {
+      ...ui("progress", ["@base-ui/react", "class-variance-authority"]),
+      css: {
+        ...base,
+        "@keyframes progress-wait": {
+          from: { transform: "translateX(-100%)" },
+          to: { transform: "translateX(300%)" },
+        },
+      },
+    },
+    {
       ...ui("objective", ["class-variance-authority"]),
       css: {
         ...base,
