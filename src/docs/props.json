@@ -515,6 +515,98 @@
       ]
     }
   ],
+  "input": [
+    {
+      "name": "Input",
+      "description": "A line of text. It turns solid while you are in it, like a setting row.",
+      "props": []
+    }
+  ],
+  "label": [
+    {
+      "name": "Label",
+      "description": "The name of a control. A press on it goes to the control.",
+      "props": []
+    }
+  ],
+  "field": [
+    {
+      "name": "Field",
+      "description": "One control with its label, description and error. Set `data-invalid` or `data-disabled` on it together with the state of the control.",
+      "props": [
+        {
+          "name": "orientation",
+          "type": "\"horizontal\" | \"vertical\" | \"responsive\" | null",
+          "default": "vertical",
+          "required": false,
+          "description": "`horizontal` puts the control beside the label. `responsive` does so when the `FieldGroup` is wide enough.",
+          "from": "own"
+        }
+      ]
+    },
+    {
+      "name": "FieldLabel",
+      "description": "The name of the control. Around a whole `Field` it is a box to press.",
+      "props": []
+    },
+    {
+      "name": "FieldDescription",
+      "description": "Help that stays visible. Point `aria-describedby` of the control at it.",
+      "props": []
+    },
+    {
+      "name": "FieldError",
+      "description": "What is wrong and how to solve it. Shows nothing when nothing is wrong.",
+      "props": [
+        {
+          "name": "errors",
+          "type": "({ message?: string; })[] | undefined",
+          "required": false,
+          "description": "Errors from a form library. The same message is shown once.",
+          "from": "own"
+        }
+      ]
+    },
+    {
+      "name": "FieldGroup",
+      "description": "Puts fields below each other. `responsive` fields follow its width.",
+      "props": []
+    },
+    {
+      "name": "FieldLegend",
+      "description": "The title of a `FieldSet`, with a thin pink line below it.",
+      "props": [
+        {
+          "name": "variant",
+          "type": "\"label\" | \"legend\"",
+          "default": "legend",
+          "required": false,
+          "description": "`label` is small and has no line, for a set inside another one.",
+          "from": "own"
+        }
+      ]
+    },
+    {
+      "name": "FieldSeparator",
+      "description": "A thin line between fields, with or without a word in it.",
+      "props": []
+    },
+    {
+      "name": "FieldSet",
+      "description": "Fields that belong together, under a `FieldLegend`.",
+      "props": []
+    },
+    {
+      "name": "FieldContent",
+      "description": "Keeps a label and its description together, beside the control.",
+      "props": []
+    },
+    {
+      "name": "FieldTitle",
+      "description": "Looks like a label, for a control that already has a name.",
+      "props": []
+    }
+  ],
   "setting-row": [
     {
       "name": "SettingMenu",

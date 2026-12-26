@@ -66,6 +66,8 @@ With an `icon`, `fill` decides the shape:
 - **Setting rows**: a hairline that fades out to the right. The row you are on turns solid. `keepSelected` always shows one, for game-like menus
 - **Description panel**: capitals title, a thin pink line that fades to the right, then text about the selected setting. Beside the list, or below it on small screens. Give it a minimum height, so that what is below does not jump
 - **Switch**: a pill. The knob is white with a dark outline and fills the height; on is a pale pink track, off is grey
+- **Input**: a see-through film with a line below it. It turns solid while you are in it, like a setting row, with the same fade to the right. A wrong value has a red line (`negative`) all around
+- **Field**: the label above the control, help and error below it in smaller text. The title of a group is in capitals with a thin pink line, like the description panel
 - **Alert**: flat, capitals, with a thin lighter line. Red for a warning, light blue (`aqua`) for calm news
 - **Card**: a dark panel, a little see-through towards the right, with a line on top and an icon tile in exactly the same colour. The line has a thin dark outline, so it shows on any background. Optional strip above the title, facts with thin lines in between, and small capitals at the bottom
 - **Dot**: round, with a dark outline, in three sizes

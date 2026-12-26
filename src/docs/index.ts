@@ -2,7 +2,10 @@ import { alert } from "./alert.ts"
 import { button } from "./button.ts"
 import { card } from "./card.ts"
 import { dot } from "./dot.ts"
+import { field } from "./field.ts"
 import { holdButton } from "./hold-button.ts"
+import { input } from "./input.ts"
+import { label } from "./label.ts"
 import { settingRow } from "./setting-row.ts"
 import { switchDocs } from "./switch.ts"
 import { tabs } from "./tabs.ts"
@@ -14,6 +17,9 @@ export const docs: Record<string, PartDocs> = {
   "hold-button": holdButton,
   tabs,
   switch: switchDocs,
+  input,
+  label,
+  field,
   "setting-row": settingRow,
   card,
   alert,
