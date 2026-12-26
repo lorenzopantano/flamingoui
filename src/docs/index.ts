@@ -11,6 +11,7 @@ import { label } from "./label.ts"
 import { settingRow } from "./setting-row.ts"
 import { switchDocs } from "./switch.ts"
 import { tabs } from "./tabs.ts"
+import { tooltip } from "./tooltip.ts"
 import type { PartDocs } from "./types.ts"
 
 /** Every part, in the order of the website, Storybook and the registry. */
@@ -25,6 +26,7 @@ export const docs: Record<string, PartDocs> = {
   "setting-row": settingRow,
   dialog,
   "alert-dialog": alertDialog,
+  tooltip,
   card,
   alert,
   dot,

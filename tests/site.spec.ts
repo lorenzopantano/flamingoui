@@ -216,6 +216,21 @@ for (const theme of ["dark", "light"] as const)
     }
   })
 
+test("tooltips open under the pointer and fit a phone", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 700 })
+  await page.goto(partPath("tooltip"), { waitUntil: "networkidle" })
+  for (const side of ["top", "right", "bottom", "left"]) {
+    await page.getByRole("button", { name: side, exact: true }).hover()
+    const tip = page.getByText(`Opens at the ${side}`, { exact: true })
+    await expect(tip).toBeVisible()
+    const box = (await tip.boundingBox())!
+    expect(box.x).toBeGreaterThanOrEqual(0)
+    expect(box.x + box.width).toBeLessThanOrEqual(375)
+  }
+  await page.keyboard.press("Escape")
+  await expect(page.locator("[data-slot=tooltip-content]")).toHaveCount(0)
+})
+
 test("search opens with the keyboard and goes to a page", async ({ page }) => {
   await page.goto("/", { waitUntil: "networkidle" })
   await page.keyboard.press("ControlOrMeta+k")
