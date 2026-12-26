@@ -11,6 +11,7 @@ import { input } from "./input.ts"
 import { label } from "./label.ts"
 import { list } from "./list.ts"
 import { objective } from "./objective.ts"
+import { progress } from "./progress.ts"
 import { settingRow } from "./setting-row.ts"
 import { switchDocs } from "./switch.ts"
 import { tabs } from "./tabs.ts"
@@ -35,5 +36,6 @@ export const docs: Record<string, PartDocs> = {
   alert,
   dot,
   badge,
+  progress,
   objective,
 }
