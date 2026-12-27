@@ -147,6 +147,15 @@ export default function SiteLayout() {
                 {title}
               </Link>
             ))}
+            <a
+              href={brand.repository}
+              className={cn(
+                "-mb-px flex items-center border-b-3 border-transparent px-4 pt-[3px] font-heading text-[21px] leading-none font-medium tracking-[0.02em] uppercase hover:border-film-edge",
+                focusRing
+              )}
+            >
+              GitHub
+            </a>
           </nav>
           <div className="ml-auto flex items-center gap-1 sm:gap-2">
             <Button
@@ -197,6 +206,15 @@ export default function SiteLayout() {
                 {title}
               </Link>
             ))}
+            <a
+              href={brand.repository}
+              className={cn(
+                "font-heading text-lg font-medium uppercase underline-offset-4 hover:underline",
+                focusRing
+              )}
+            >
+              GitHub
+            </a>
           </nav>
         </div>
       </footer>
