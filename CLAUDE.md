@@ -43,7 +43,7 @@ Work is tracked in GitHub Issues.
 - Push, merge or change issues only when the user asked for that work
 
 ## Rules
-- No game or studio names in the package, address, code, files, commits or issues. The one exception is the question in the website's FAQ. Descriptions may say "inspired by open-world game menus"
+- No game or studio names in the package, address, code, files, commits or issues. The one exception is the two questions in the website's FAQ (`src/docs/pages/questions.md`). Descriptions may say "inspired by open-world game menus"
 - Original icons, artwork and code only. Free fonts only (Barlow Condensed and Outfit, SIL Open Font License)
 - Never copy from `references/` or publish it
 - Text contrast at least 4.5, full keyboard use, visible focus, reduced motion, dark and light, 375 px wide

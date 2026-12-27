@@ -6,6 +6,12 @@ Short answers to what people ask first.
 
 No. This is an independent project, inspired by the menus of open-world games. It is not affiliated with, endorsed by or sponsored by any game, studio or publisher.
 
+## Can I use it for a GTA 6 style website?
+
+Yes. Slanted tabs, setting rows, cards and hold buttons suit a fan site, a community page or a server dashboard. They are React components for shadcn and Tailwind CSS, so they work in any web project.
+
+All code, icons and artwork here are original. Nothing comes from GTA 6 or another game, and this project has no connection with its makers. If you make a fan site, say clearly that it is not official.
+
 ## Is it free?
 
 Yes, free and open source, under the MIT licence. You can use it in paid work too.
