@@ -63,6 +63,7 @@ export const meta = () => [
           description: ABOUT,
           url: `${brand.url}/`,
           image: `${brand.url}/share.png`,
+          codeRepository: brand.repository,
           programmingLanguage: "TypeScript",
           runtimePlatform: "React",
           license: "https://opensource.org/license/mit",
