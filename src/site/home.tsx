@@ -48,7 +48,30 @@ const LEAD =
 
 export const loader = async () => ({ commands: await installCommands("theme") })
 
-export const meta = () => pageMeta(null, LEAD)
+const ABOUT = `Free, open source React components in the style of an open-world game's pause menu: slanted tabs, setting rows, hold buttons and cards. Built on shadcn and Tailwind CSS.`
+
+export const meta = () => [
+  ...pageMeta(null, ABOUT, "/"),
+  {
+    "script:ld+json": {
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "WebSite", name: brand.name, url: `${brand.url}/` },
+        {
+          "@type": "SoftwareSourceCode",
+          name: brand.name,
+          description: ABOUT,
+          url: `${brand.url}/`,
+          image: `${brand.url}/share.png`,
+          programmingLanguage: "TypeScript",
+          runtimePlatform: "React",
+          license: "https://opensource.org/license/mit",
+          isAccessibleForFree: true,
+        },
+      ],
+    },
+  },
+]
 
 /** A block of colour with one part in it, large enough to play with. */
 function Tile(props: {
@@ -371,7 +394,9 @@ export default function Home() {
           Add it to your project
         </h2>
         <p className="mt-5 max-w-[52ch] text-xl">
-          Start with the theme, then add the components you need, one at a time.
+          Game menu components for React, built on shadcn, Base UI and Tailwind
+          CSS. Start with the theme, then add the components you need, one at a
+          time.
         </p>
         <div className="mt-10 bg-background/92 p-4 sm:p-8">
           <Install commands={commands} />

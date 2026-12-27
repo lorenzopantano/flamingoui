@@ -16,8 +16,10 @@ export function loader({ request }: LoaderFunctionArgs) {
   return loadGuide(guide.file)
 }
 
-export function meta({ loaderData }: MetaArgs<typeof loader>) {
-  return loaderData ? pageMeta(loaderData.title, loaderData.summary) : []
+export function meta({ location }: MetaArgs) {
+  const path = location.pathname.replace(/\/$/, "")
+  const guide = guides.find((guide) => guide.path === path)
+  return guide ? pageMeta(guide.found, guide.about, path) : []
 }
 
 export default function Guide() {

@@ -5,7 +5,7 @@ import {
   type RouteConfig,
 } from "@react-router/dev/routes"
 
-import { guides, markdownPaths } from "./site/pages.ts"
+import { guides, textPaths } from "./site/pages.ts"
 
 export default [
   layout("site/layout.tsx", [
@@ -18,7 +18,5 @@ export default [
     ]),
     route("*", "site/not-found.tsx"),
   ]),
-  ...[...markdownPaths, "/llms.txt"].map((path) =>
-    route(path, "site/text-file.ts", { id: path })
-  ),
+  ...textPaths.map((path) => route(path, "site/text-file.ts", { id: path })),
 ] satisfies RouteConfig

@@ -5,7 +5,7 @@ import { createHighlighter } from "shiki"
 import { docs } from "@/docs"
 import allProps from "@/docs/props.json"
 import { getSource } from "@/examples/sources"
-import { guides, parts } from "@/site/pages"
+import { guides, pages, parts } from "@/site/pages"
 import type { Heading } from "@/site/doc-page"
 import brand from "../../brand.json"
 import registry from "../../registry.json"
@@ -246,6 +246,15 @@ export function partMarkdown(part: string) {
 
 /** The files that are only text: one per page, and the list of them. */
 export function textFile(path: string) {
+  if (path === "/robots.txt")
+    return `User-agent: *\nAllow: /\n\nSitemap: ${brand.url}/sitemap.xml\n`
+  if (path === "/sitemap.xml")
+    return [
+      '<?xml version="1.0" encoding="UTF-8"?>',
+      '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+      ...["/", ...pages].map((p) => `  <url><loc>${brand.url}${p}</loc></url>`),
+      "</urlset>\n",
+    ].join("\n")
   const guide = guides.find((g) => `${g.path}.md` === path)
   if (guide) return guideMarkdown(guide.file)
   const part = parts.find((p) => `${p.path}.md` === path)
