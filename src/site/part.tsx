@@ -18,12 +18,13 @@ export function loader({ params }: LoaderFunctionArgs) {
   return loadPart(params.part!)
 }
 
-export function meta({ params }: MetaArgs) {
+export function meta({ params, location }: MetaArgs) {
   const doc = docs[params.part!]
   return doc
     ? pageMeta(
         `${doc.title} for React and shadcn`,
-        `${doc.summary} A free shadcn component in the style of an open-world game menu.`
+        `${doc.summary} A free shadcn component in the style of an open-world game menu.`,
+        location.pathname
       )
     : []
 }

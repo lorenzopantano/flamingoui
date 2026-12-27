@@ -1,7 +1,7 @@
 {
   "name": "FlamingoUI",
   "slug": "flamingoui",
-  "tagline": "Open-world game menus for the web",
+  "tagline": "Game UI components for React and shadcn",
   "description": "Free, open source shadcn components, styled like the pause menu of an open-world game.",
   "url": "https://flamingoui.vercel.app"
 }

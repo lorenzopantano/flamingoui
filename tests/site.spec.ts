@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright"
 import { expect, test, type Locator, type Page } from "@playwright/test"
 
+import brand from "../brand.json" with { type: "json" }
 import { allPaths, partPath } from "../src/site/pages.ts"
 
 const pages = [...allPaths.filter((path) => !path.includes(".")), "/nowhere"]
@@ -241,4 +242,31 @@ test("search opens with the keyboard and goes to a page", async ({ page }) => {
     .fill("switch")
   await page.keyboard.press("Enter")
   await expect(page).toHaveURL(/\/docs\/components\/switch/)
+})
+
+test("search engines get a title, a description and an address for every page", async ({
+  request,
+}) => {
+  const site = brand.url
+  const listed = await (await request.get("/sitemap.xml")).text()
+  expect(await (await request.get("/robots.txt")).text()).toContain(
+    `Sitemap: ${site}/sitemap.xml`
+  )
+  const titles = new Set<string>()
+  const known = pages.filter((path) => path !== "/nowhere")
+  for (const path of known) {
+    const html = await (await request.get(path)).text()
+    const find = (pattern: RegExp) => html.match(pattern)?.[1] ?? ""
+    titles.add(find(/<title>([^<]+)/))
+    expect(find(/name="description" content="([^"]+)/).length).toBeGreaterThan(
+      60
+    )
+    expect(find(/rel="canonical" href="([^"]+)/)).toBe(site + path)
+    expect(html).not.toContain("noindex")
+    expect(listed).toContain(`<loc>${site}${path}</loc>`)
+  }
+  expect(titles.size).toBe(known.length)
+  expect(listed.match(/<loc>/g)).toHaveLength(known.length)
+  const image = await request.get("/share.png")
+  expect(image.headers()["content-type"]).toBe("image/png")
 })
