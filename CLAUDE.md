@@ -2,7 +2,7 @@
 
 A free, open source (MIT) web component library built on shadcn, Base UI and Tailwind 4, styled like the menus and map of an open-world game. People install the parts with the shadcn command. This repository holds the parts and the website that shows them.
 
-The name lives only in `brand.json` and may change.
+The name is FlamingoUI and lives only in `brand.json`.
 
 ## Read first
 - `docs/DESIGN.md`: how things look and the rules behind it. Read before any visual work

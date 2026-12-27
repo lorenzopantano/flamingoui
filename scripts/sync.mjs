@@ -216,10 +216,7 @@ write(
   "package.json",
   json({ ...JSON.parse(read("package.json")), name: brand.slug })
 )
-write(
-  "README.md",
-  read("README.md").replace(/^# .*/, `# ${brand.name} (working name)`)
-)
+write("README.md", read("README.md").replace(/^# .*/, `# ${brand.name}`))
 if (problems.length > 0) fail()
 console.log(
   `${checking ? "Up to date" : "Synced"} as ${brand.name} (${brand.slug})`

@@ -2,6 +2,10 @@
 
 Newest first. Add a line when the user decides something that is not obvious from the code.
 
+## 2026-12-27
+
+- FlamingoUI is the final name
+
 ## 2026-12-26
 
 - The tooltip is small, with the panel of a card
@@ -38,7 +42,7 @@ Newest first. Add a line when the user decides something that is not obvious fro
 - The switch is a round pill, not square
 - The FAQ on the website may ask whether this comes from one specific game, and answers no. The name appears nowhere else
 - The website says clearly that the project is not affiliated with any game or studio
-- The working name is in `brand.json`, so that it can change easily. The final name is settled before the first release
+- The name is in `brand.json`, so that it can change easily
 - `HoldButton` is its own component. It works from the keyboard and offers a second way: press twice. A double click does not count
 - A button can have an icon block, with `fill` for how much is coloured
 - Button experiments: pink key, arrow block and hold prompt were chosen; underglow and sunset fade were dropped. See `explore/buttons/`
