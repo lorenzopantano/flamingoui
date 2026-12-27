@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "flamingoui",
-  "homepage": "https://example.com",
+  "homepage": "https://flamingoui.vercel.app",
   "items": [
     {
       "name": "theme",

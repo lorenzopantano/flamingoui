@@ -4,7 +4,7 @@
 
 You add them to your own project with the shadcn command. The code becomes yours: there is no package to update, and you can change everything.
 
-> {name} is still in development. The address in the commands is not final, so they do not work yet.
+> {name} is still in development, so components can still change.
 
 ## What you get
 
