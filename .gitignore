@@ -13,3 +13,4 @@ CLAUDE.local.md
 .impeccable/
 .env*
 .react-router/
+.vercel/

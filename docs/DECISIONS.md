@@ -5,6 +5,7 @@ Newest first. Add a line when the user decides something that is not obvious fro
 ## 2026-12-27
 
 - FlamingoUI is the final name
+- The website is hosted on Vercel, on its free address to begin with. A domain can come later: change `url` in `brand.json` and run `pnpm registry`
 
 ## 2026-12-26
 
