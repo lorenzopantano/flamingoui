@@ -1,3 +1,4 @@
+import { Analytics } from "@vercel/analytics/react"
 import { Links, Meta, Outlet, Scripts, ScrollRestoration } from "react-router"
 
 import headingFont from "@fontsource/barlow-condensed/files/barlow-condensed-latin-500-normal.woff2?url"
@@ -35,6 +36,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {children}
         <ScrollRestoration />
         <Scripts />
+        {import.meta.env.ON_VERCEL && <Analytics />}
       </body>
     </html>
   )
